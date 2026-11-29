@@ -43,13 +43,13 @@
     {
       "id": 21,
       "year": 2026,
-      "type": "Under review",
-      "title": "State of the art review on wind-induced vibration mitigation of bridges using passive mechanic control strategies",
-      "venue": "Engineering Structures · Under review",
+      "type": "Accepted",
+      "title": "A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies",
+      "venue": "Engineering Structures · Accepted",
       "authors": "Lin Zhao, Ruihong Xie*, Wei Cui, Kun Xu, Lin Chen, Xingliang Gao, Kaiming Bi, Xugang Hua, Oya Mercan, Dapeng Mei",
       "abstract": "A state-of-the-art review of passive mechanical strategies for mitigating wind-induced bridge vibrations.",
-      "tags": ["Under Review", "State-of-the-art Review", "Passive Control"],
-      "citation": "Zhao, L., Xie, R., Cui, W., Xu, K., Chen, L., Gao, X., Bi, K., Hua, X., Mercan, O., & Mei, D. (2026). State of the art review on wind-induced vibration mitigation of bridges using passive mechanic control strategies. Engineering Structures. Under review."
+      "tags": ["Accepted", "State-of-the-art Review", "Passive Control"],
+      "citation": "Zhao, L., Xie, R., Cui, W., Xu, K., Chen, L., Gao, X., Bi, K., Hua, X., Mercan, O., & Mei, D. (2026). A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies. Engineering Structures. Accepted for publication."
     },
     {
       "id": 22,
@@ -61,6 +61,17 @@
       "abstract": "Mitigation of vortex-induced vibrations in ultra-long stay cables using nonlinear energy sinks.",
       "tags": ["Under Review", "Stay Cable", "Vortex-induced Vibration"],
       "citation": "Liu, P., Xie, R., Huo, X., Mei, D., Li, Y., & Zhao, L. (2026). Vortex-induced vibration mitigation for an ultra-long stay cable using a nonlinear energy sink. Engineering Structures. Under review."
+    },
+    {
+      "id": 32,
+      "year": 2026,
+      "type": "Under review",
+      "title": "Nonlinear energy sink-based synergistic strategy for wind-induced vibration mitigation and energy harvesting in a long-span bridge",
+      "venue": "Computer-Aided Civil and Infrastructure Engineering · Under review",
+      "authors": "Ruihong Xie, Qiusheng Li, Changjiang Wang, Xiangyang Wu, Zilong Wang, Oya Mercan, Lin Zhao*",
+      "abstract": "A nonlinear energy sink-based strategy combining wind-induced vibration mitigation and energy harvesting in a long-span bridge.",
+      "tags": ["Under Review", "Nonlinear Energy Sink", "Energy Harvesting", "Wind-induced Vibration"],
+      "citation": "Xie, R., Li, Q., Wang, C., Wu, X., Wang, Z., Mercan, O., & Zhao, L. (2026). Nonlinear energy sink-based synergistic strategy for wind-induced vibration mitigation and energy harvesting in a long-span bridge. Computer-Aided Civil and Infrastructure Engineering. Under review."
     },
     {
       "id": 1,
