@@ -72,6 +72,7 @@ test("selected work links to published papers; the initial library is compact wi
   assert.equal((selected.match(/class="selected-paper"/g) || []).length, 3);
   assert.ok(selected.includes('href="#paper-1"') && !selected.includes("Under review"));
   view.render();
+  assert.ok(view.button("Journal articles") && !view.button("Accepted"));
   assert.equal(view.all(node => node.type === "article").length, 32);
   assert.equal(view.all(node => node.type === "article" && !node.props.hidden).length, 8);
   assert.ok(view.html().includes('class="author-self">Ruihong Xie</strong>'));
