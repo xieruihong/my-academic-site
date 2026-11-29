@@ -43,6 +43,7 @@ test("homepage keeps section order and shares the updated profile with the CV", 
     assert.ok(!page.includes("mail.utoronto.ca") && !page.includes("Bridge Wind Engineering &amp; Vibration Control"));
     assert.ok(!/\p{Script=Han}/u.test(page), `${name} remains English`);
   }
+  assert.ok(!renderCv().includes("Accepted papers"), "CV keeps the accepted review within Journal articles");
   assert.ok(html.includes("07.31") && !html.includes("07.01"));
   assert.ok(renderCv().replace(/<!--.*?-->/g, "").includes("Updated November 2026"));
 });

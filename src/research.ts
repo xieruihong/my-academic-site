@@ -1,7 +1,7 @@
 export type Publication = {
   id: number;
   year: number;
-  type: "Journal article" | "Accepted" | "Under review" | "Conference" | "Patent";
+  type: "Journal article" | "Under review" | "Conference" | "Patent";
   title: string;
   venue: string;
   authors: string;
@@ -21,7 +21,7 @@ export const topics = [
 
 export type Filters = { query: string; type: string; year: string; topic: string };
 export const emptyFilters: Filters = { query: "", type: "All", year: "All", topic: "All" };
-const typeOrder: Record<Publication["type"], number> = { "Journal article": 0, Accepted: 1, "Under review": 2, Conference: 3, Patent: 4 };
+const typeOrder: Record<Publication["type"], number> = { "Journal article": 0, "Under review": 1, Conference: 2, Patent: 3 };
 
 export function filterPublications(papers: Publication[], filters: Filters): Publication[] {
   const words = filters.query.toLowerCase().trim().split(/\s+/).filter(Boolean);
@@ -42,7 +42,7 @@ function tex(value: string): string {
 }
 
 export function toBibTeX(paper: Publication): string {
-  const kind = paper.type === "Journal article" || paper.type === "Accepted" ? "article" : paper.type === "Under review" ? "unpublished" : "misc";
+  const kind = paper.type === "Journal article" ? "article" : paper.type === "Under review" ? "unpublished" : "misc";
   const fields: Record<string, string> = {
     title: `{${tex(paper.title)}}`,
     author: paper.authors.split(/,\s*/).map(author => tex(author.replace(/\*/g, "").trim())).join(" and "),

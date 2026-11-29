@@ -4,8 +4,8 @@ import { downloadText, emptyFilters, filterPublications, scrollToId, toBibTeX, t
 
 const papers = content.publications as Publication[];
 const years = [...new Set(papers.map(paper => paper.year))].sort((a, b) => b - a);
-const types = ["All", "Journal article", "Accepted", "Under review", "Conference", "Patent"];
-const labels: Record<string, string> = { All: "All outputs", "Journal article": "Journal articles", Accepted: "Accepted", "Under review": "Under review", Conference: "Conferences", Patent: "Patents" };
+const types = ["All", "Journal article", "Under review", "Conference", "Patent"];
+const labels: Record<string, string> = { All: "All outputs", "Journal article": "Journal articles", "Under review": "Under review", Conference: "Conferences", Patent: "Patents" };
 
 export function AuthorNames({ authors }: { authors: string }) {
   return <>{authors.split(/(Ruihong Xie\*?)/g).map((part, index) => part.startsWith("Ruihong Xie") ? <strong className="author-self" key={index}>{part}</strong> : part)}</>;
