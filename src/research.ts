@@ -1,6 +1,7 @@
 export type Publication = {
   id: number;
   year: number;
+  sortOrder?: number;
   type: "Journal article" | "Under review" | "Conference" | "Patent";
   title: string;
   venue: string;
@@ -32,7 +33,7 @@ export function filterPublications(papers: Publication[], filters: Filters): Pub
       && (filters.year === "All" || String(paper.year) === filters.year)
       && (!topic || topic.matches.test([paper.title, ...paper.tags].join(" ")))
       && words.every(word => haystack.includes(word));
-  }).sort((a, b) => typeOrder[a.type] - typeOrder[b.type] || b.year - a.year || a.id - b.id);
+  }).sort((a, b) => typeOrder[a.type] - typeOrder[b.type] || b.year - a.year || (a.sortOrder ?? a.id) - (b.sortOrder ?? b.id));
 }
 
 function tex(value: string): string {

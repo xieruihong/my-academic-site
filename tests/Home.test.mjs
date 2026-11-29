@@ -29,6 +29,10 @@ test("homepage keeps section order and shares the updated profile with the CV", 
   assert.equal((html.match(/class="selected-paper"/g) || []).length, 3);
   assert.ok(html.includes('href="#selected"'), "Hero still links to featured research");
   assert.ok(html.includes('href="#publications"'), "Full-library links remain valid");
+  const library = html.slice(html.indexOf('<section id="publications"'));
+  assert.ok(library.indexOf('id="paper-21"') < library.indexOf('id="paper-1"'), "accepted review leads the journal list");
+  const cv = renderCv();
+  assert.ok(cv.indexOf("A state-of-the-art review on wind-induced vibration mitigation") < cv.indexOf("Enhancement of wind resistance in long-span bridges"), "accepted review leads the CV journal list");
   for (const [name, page] of [["homepage", html], ["CV", renderCv()]]) {
     assert.ok(page.includes("Postdoctoral Researcher") && page.includes("From Dec 2026"), `${name} shows the role and start date`);
     assert.ok(!/incoming|upcoming|forthcoming|will undertake|planned|expected/i.test(page), `${name} has no future-status qualifiers`);

@@ -5,10 +5,11 @@ import { emptyFilters, filterPublications, toBibTeX, topics } from "../src/resea
 
 const papers = JSON.parse(readFileSync(new URL("../content/site-content.json", import.meta.url))).publications;
 
-test("default library retains every output and puts published journal articles first", () => {
+test("default library retains every output and puts the latest accepted review first", () => {
   const ordered = filterPublications(papers, emptyFilters);
   assert.equal(ordered.length, papers.length);
-  assert.equal(ordered[0].id, 1);
+  assert.equal(ordered[0].id, 21);
+  assert.equal(filterPublications(papers, { ...emptyFilters, type: "Journal article" })[0].id, 21);
   const firstReview = ordered.findIndex(paper => paper.type === "Under review");
   assert.ok(ordered.slice(0, firstReview).every(paper => paper.type === "Journal article"));
   assert.ok(ordered.findIndex(paper => paper.id === 21) < firstReview, "accepted paper is listed with journal articles");
