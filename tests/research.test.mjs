@@ -10,7 +10,8 @@ test("default library retains every output and puts published journal articles f
   assert.equal(ordered.length, papers.length);
   assert.equal(ordered[0].id, 1);
   const firstReview = ordered.findIndex(paper => paper.type === "Under review");
-  assert.ok(ordered.slice(0, firstReview).every(paper => paper.type === "Journal article"));
+  assert.ok(ordered.slice(0, firstReview).every(paper => paper.type === "Journal article" || paper.type === "Accepted"));
+  assert.ok(ordered.findIndex(paper => paper.id === 21) < firstReview, "accepted paper precedes manuscripts under review");
   assert.equal(papers[0].id, 19, "source ordering is not mutated");
 });
 
@@ -39,4 +40,21 @@ test("BibTeX preserves authors, DOI and review status without invented publicati
   assert.ok(toBibTeX(papers.find(paper => paper.id === 19)).includes("Under review"));
   assert.ok(toBibTeX(papers.find(paper => paper.id === 23)).startsWith("@misc"));
   assert.ok(!article.includes("pages ="));
+});
+
+test("accepted review and new manuscript keep distinct statuses and citation metadata", () => {
+  const accepted = papers.find(paper => paper.id === 21);
+  const submitted = papers.find(paper => paper.id === 32);
+  assert.equal(accepted.type, "Accepted");
+  assert.equal(accepted.title, "A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies");
+  assert.ok(accepted.venue.includes("Engineering Structures") && !accepted.doi);
+  assert.deepEqual(filterPublications(papers, { ...emptyFilters, type: "Accepted" }).map(paper => paper.id), [21]);
+  const acceptedBib = toBibTeX(accepted);
+  assert.ok(acceptedBib.startsWith("@article{Xie2026_21,"));
+  assert.ok(acceptedBib.includes("journal = {Engineering Structures}") && acceptedBib.includes("Accepted"));
+  assert.equal(submitted.type, "Under review");
+  assert.ok(submitted.venue.includes("Computer-Aided Civil and Infrastructure Engineering"));
+  assert.equal(submitted.authors, "Ruihong Xie, Qiusheng Li, Changjiang Wang, Xiangyang Wu, Zilong Wang, Oya Mercan, Lin Zhao*");
+  assert.ok(filterPublications(papers, { ...emptyFilters, type: "Under review", query: "synergistic" }).some(paper => paper.id === 32));
+  assert.ok(toBibTeX(submitted).startsWith("@unpublished{Xie2026_32,"));
 });

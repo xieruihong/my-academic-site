@@ -36,6 +36,9 @@ test("homepage keeps section order and shares the updated profile with the CV", 
     assert.ok(page.includes("Prof. Qiusheng Li") && page.includes("floating offshore wind turbines"));
     assert.ok(page.includes("Wind-sensitive Structures") && page.includes('href="mailto:ruihongxie33@gmail.com"'));
     assert.ok(page.includes("31 Jul 2025"), `${name} shows the corrected award date`);
+    assert.ok(page.includes("A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies"), `${name} shows the accepted review`);
+    assert.ok(page.includes("Nonlinear energy sink-based synergistic strategy for wind-induced vibration mitigation and energy harvesting in a long-span bridge"), `${name} shows the new manuscript`);
+    assert.ok(!page.includes("CACAIE-D-26-01241"), `${name} does not disclose the manuscript tracking number`);
     assert.ok(page.includes("University of Toronto") && page.includes("Feb 2025 — Aug 2026"), "Historical visiting research is preserved");
     assert.ok(!page.includes("mail.utoronto.ca") && !page.includes("Bridge Wind Engineering &amp; Vibration Control"));
     assert.ok(!/\p{Script=Han}/u.test(page), `${name} remains English`);
