@@ -33,6 +33,7 @@ https://xieruihong.github.io/my-academic-site/
 研究主题根据已有标题与关键词匹配；新增研究方向或修改主题分类时，需同步维护 `src/research.ts`。引用导出保留原始资料，会议及专利使用通用 BibTeX 条目，不猜测未提供的页码或会议出版类型。
 
 个人资料、论文、会议、专利、教育经历、项目、荣誉和动态集中在 `content/site-content.json`。
+同一年份的论文通常按编号排序；若有需要置顶的较新成果，可为该条目设置 `sortOrder`（数值越小越靠前），无需填写未经确认的录用日期。
 
 发布完成后，可在 GitHub 的 `master` 分支打开该文件，点击铅笔按钮修改，再点击 **Commit changes** 保存。网站会自动重新发布；Actions 中的发布任务成功后，刷新公开页面即可看到修改。
 

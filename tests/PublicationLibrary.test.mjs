@@ -110,13 +110,13 @@ test("citation, BibTeX and share actions use real data and omit private query pa
   view.render();
   await view.button("Copy citation").props.onClick();
   await new Promise(setImmediate); view.render();
-  assert.ok(view.copies[0].startsWith("Xie, R."));
+  assert.ok(view.copies[0].startsWith("Zhao, L."));
   assert.ok(view.html().includes("Citation copied."));
   view.button("Download BibTeX ↓").props.onClick();
-  assert.ok(view.downloads[0][0].includes("@article{Xie2026_1"));
+  assert.ok(view.downloads[0][0].includes("@article{Xie2026_21"));
   await view.button("Copy link").props.onClick();
   await new Promise(setImmediate);
-  assert.equal(view.copies[1], "http://127.0.0.1:4173/my-academic-site/#paper-1");
+  assert.equal(view.copies[1], "http://127.0.0.1:4173/my-academic-site/#paper-21");
 });
 
 test("clipboard rejection exposes selectable text rather than a false success", async () => {
@@ -126,5 +126,5 @@ test("clipboard rejection exposes selectable text rather than a false success", 
   await new Promise(setImmediate); view.render();
   assert.ok(view.html().includes("Clipboard unavailable."));
   assert.ok(!view.html().includes("Citation copied."));
-  assert.ok(view.find(node => node.type === "textarea").props.value.startsWith("Xie, R."));
+  assert.ok(view.find(node => node.type === "textarea").props.value.startsWith("Zhao, L."));
 });

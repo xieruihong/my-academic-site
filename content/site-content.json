@@ -43,6 +43,7 @@
     {
       "id": 21,
       "year": 2026,
+      "sortOrder": 0,
       "type": "Journal article",
       "title": "A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies",
       "venue": "Engineering Structures · Accepted",
