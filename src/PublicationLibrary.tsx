@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import content from "../content/site-content.json";
-import { downloadText, emptyFilters, filterPublications, scrollToId, toBibTeX, topics, type Filters, type Publication } from "./research";
+import ResearchFigure from "./ResearchFigure";
+import { downloadText, emptyFilters, filterPublications, paperPagePath, scrollToId, selectedPapers, toBibTeX, topics, type Filters, type Publication } from "./research";
 
 const papers = content.publications as Publication[];
 const years = [...new Set(papers.map(paper => paper.year))].sort((a, b) => b - a);
@@ -20,13 +21,14 @@ export function SelectedPublications() {
           <a className="text-link" href="#publications">Browse all research outputs <span aria-hidden="true">↓</span></a>
         </div>
         <div className="selected-grid">
-          {papers.filter(paper => paper.featured && paper.type === "Journal article").slice(0, 3).map(paper => (
+          {selectedPapers(papers).map(paper => (
             <article className="selected-paper" key={paper.id}>
-              <div className="selected-meta"><span>{paper.year} · JOURNAL ARTICLE</span><span aria-hidden="true">↗</span></div>
+              <div className="selected-meta"><span>{paper.year} · {paper.id === 21 ? "REVIEW ARTICLE" : "JOURNAL ARTICLE"}</span>{paper.id === 21 && <span className="selected-chip">SELECTED</span>}</div>
+              <ResearchFigure paper={paper} compact />
               <p className="selected-venue">{paper.venue.split(",")[0]}</p>
-              <h3><a href={`#paper-${paper.id}`}>{paper.title}</a></h3>
-              <p className="selected-contribution">{paper.abstract}</p>
-              <div className="selected-bottom"><a href={`#paper-${paper.id}`}>Details & citation <span aria-hidden="true">→</span></a><a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" aria-label={`Open DOI for ${paper.title}`}>DOI ↗</a></div>
+              <h3><a href={paperPagePath(paper.id)}>{paper.title}</a></h3>
+              {paper.story ? <dl className="selected-story"><div><dt>Research question</dt><dd>{paper.story.question}</dd></div><div><dt>Approach</dt><dd>{paper.story.approach}</dd></div></dl> : <p className="selected-contribution">{paper.abstract}</p>}
+              <div className="selected-bottom"><a href={paperPagePath(paper.id)}>Read research overview</a><a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" aria-label={`Open DOI for ${paper.title}`}>DOI</a></div>
             </article>
           ))}
         </div>
@@ -102,7 +104,7 @@ export default function PublicationLibrary({ request }: { request: { topic: stri
     <section id="publications" className="section publications-section">
       <div className="section-heading split-heading">
         <div><p className="eyebrow">RESEARCH LIBRARY</p><h2>Publications & patents</h2></div>
-        <p>Published and accepted papers, conference contributions, patents, and manuscripts under review.</p>
+        <p>Published papers, conference contributions, patents, and manuscripts under review.</p>
       </div>
       <div className="library-controls">
         <div className="filters" role="group" aria-label="Filter by publication type">
@@ -131,6 +133,8 @@ export default function PublicationLibrary({ request }: { request: { topic: stri
               <div className="tags">{paper.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
               <div className="paper-actions">
                 {paper.doi && <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer">View publication ↗</a>}
+                {paper.publisherUrl && <a href={paper.publisherUrl} target="_blank" rel="noreferrer">Publisher page ↗</a>}
+                {paper.story && <a href={paperPagePath(paper.id)}>Research overview</a>}
                 <button onClick={() => void copy(paper.citation, "Citation")}>Copy citation</button>
                 <button onClick={() => downloadText(toBibTeX(paper), `Xie-${paper.year}-${paper.id}.bib`, "application/x-bibtex;charset=utf-8")}>Download BibTeX ↓</button>
                 <button onClick={() => { const url = new URL(window.location.href); url.search = ""; url.hash = `paper-${paper.id}`; void copy(url.href, "Paper link"); }}>Copy link</button>

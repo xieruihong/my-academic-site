@@ -24,6 +24,10 @@ type SiteContent = {
     emailSecondary: string;
     status: string;
     statement: string;
+    aboutLead: { before: string; emphasis: string; after: string };
+    doctoralResearch: string;
+    currentResearch: string;
+    researchIntro: string;
     updated: string;
   };
   links: {
@@ -146,6 +150,7 @@ function LiveResearchFeed() {
   const [works, setWorks] = useState<LiveWork[]>(fallbackLiveWorks);
   const [status, setStatus] = useState<"syncing" | "live" | "fallback" | "stale">("syncing");
   const [syncedAt, setSyncedAt] = useState<string>("—");
+  const [citationStatus, setCitationStatus] = useState("Citation data not checked yet.");
   const hasSynced = useRef(false);
   const pending = useRef<AbortController | null>(null);
   const mounted = useRef(false);
@@ -191,6 +196,8 @@ function LiveResearchFeed() {
       if (!mounted.current) return;
       setWorks(enriched);
       setStatus("live");
+      const withCitations = enriched.filter(work => typeof work.citedBy === "number").length;
+      setCitationStatus(withCitations ? `OpenAlex citation counts available for ${withCitations} of ${enriched.length} records.` : "OpenAlex citation counts unavailable for these records.");
       hasSynced.current = true;
       setSyncedAt(
         new Intl.DateTimeFormat("en-GB", {
@@ -202,7 +209,10 @@ function LiveResearchFeed() {
         }).format(new Date()),
       );
     } catch {
-      if (mounted.current) setStatus(hasSynced.current ? "stale" : "fallback");
+      if (mounted.current) {
+        setStatus(hasSynced.current ? "stale" : "fallback");
+        if (!hasSynced.current) setCitationStatus("Citation data unavailable in the local fallback.");
+      }
     } finally {
       window.clearTimeout(timeout);
       pending.current = null;
@@ -256,8 +266,9 @@ function LiveResearchFeed() {
       </div>
       <div className="live-foot">
         <span>Sources: ORCID + OpenAlex · <a href={LINKS.scholar} target="_blank" rel="noreferrer">Google Scholar ↗</a></span>
-        <span role="status">{status === "fallback" ? "Service unavailable · Showing curated records" : status === "stale" ? `Refresh unavailable · Last successful sync: ${syncedAt}` : hasSynced.current ? `Last successful sync: ${syncedAt}` : "Connecting to public research records…"}</span>
+        <span role="status">{status === "fallback" ? "ORCID unavailable · Showing curated records" : status === "stale" ? `ORCID refresh unavailable · Last successful sync: ${syncedAt}` : hasSynced.current ? `ORCID checked: ${syncedAt}` : "Connecting to public research records…"}</span>
       </div>
+      <p className="feed-citation-status" role="status">{citationStatus} Citation counts may differ from Google Scholar.</p>
       <p className="feed-note">Checks every 10 minutes while this page is open and visible. Publication status, news, and the full research library are maintained separately.</p>
     </div>
   );
@@ -448,11 +459,11 @@ export default function Home() {
         </div>
         <div className="about-copy">
           <p className="lead-copy">
-            My research connects <span>wind engineering, nonlinear dynamics, and structural resilience</span> to keep wind-sensitive structures safe, stable, and efficient.
+            {PROFILE.aboutLead.before}<span>{PROFILE.aboutLead.emphasis}</span>{PROFILE.aboutLead.after}
           </p>
           <div className="about-columns">
-            <p>I graduated with a PhD in Civil Engineering from Tongji University on 20 August 2026. During my doctoral studies, I conducted visiting research at the University of Toronto. My doctoral research focused on the theory, design, and experimental validation of nonlinear energy sink inerters for controlling vortex-induced vibrations, buffeting, and flutter in bridges.</p>
-            <p>Postdoctoral Researcher at City University of Hong Kong (from December 2026), with Prof. Qiusheng Li as collaborating supervisor. Research focus: control of floating offshore wind turbines. My research builds on earlier work in bridge impact dynamics and structural protection at Hunan University and addresses vibration control and energy harvesting across wind-sensitive structures.</p>
+            <p>{PROFILE.doctoralResearch}</p>
+            <p>{PROFILE.currentResearch}</p>
           </div>
           <div className="profile-links">
             <a href={LINKS.scholar} target="_blank" rel="noreferrer">Google Scholar ↗</a>
@@ -469,7 +480,7 @@ export default function Home() {
             <p className="eyebrow">RESEARCH AGENDA</p>
             <h2>Research interests</h2>
           </div>
-          <p>From wind-induced response mechanisms and control devices to real-time hybrid testing and structural protection, I work towards safer, lighter, and more sustainable structures.</p>
+          <p>{PROFILE.researchIntro}</p>
         </div>
         <div className="focus-grid">
           {focusAreas.map((area, index) => (
@@ -486,6 +497,14 @@ export default function Home() {
             </article>
           ))}
         </div>
+        <figure className="research-path">
+          <figcaption><span className="eyebrow">RESEARCH PATHWAY</span><strong>From wind response to testable control strategies.</strong><small>Conceptual overview; not experimental data.</small></figcaption>
+          <ol aria-label="Research pathway">
+            <li><span>Excitation</span><strong>Wind-induced loading</strong><small>Vortex-induced vibration · buffeting · flutter</small></li>
+            <li><span>Structure</span><strong>Wind-sensitive response</strong><small>Long-span bridges · floating offshore wind turbines</small></li>
+            <li><span>Control & validation</span><strong>Nonlinear devices and testing</strong><small>Energy sink inerters · real-time hybrid simulation</small></li>
+          </ol>
+        </figure>
         <LiveResearchFeed />
       </section>
 

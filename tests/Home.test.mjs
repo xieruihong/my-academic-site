@@ -25,14 +25,14 @@ test("homepage keeps section order and shares the updated profile with the CV", 
   const selectedSection = html.slice(selected, html.indexOf("</section>", selected));
   assert.ok(selectedSection.startsWith('<section id="selected" class="section selected-section"><div class="selected-panel">'));
   assert.equal((selectedSection.match(/class="selected-panel"/g) || []).length, 1);
-  assert.equal((selectedSection.match(/class="selected-paper"/g) || []).length, 3, "One inset panel contains all featured papers");
-  assert.equal((html.match(/class="selected-paper"/g) || []).length, 3);
+  assert.equal((selectedSection.match(/class="selected-paper"/g) || []).length, 4, "One inset panel contains all featured papers");
+  assert.equal((html.match(/class="selected-paper"/g) || []).length, 4);
   assert.ok(html.includes('href="#selected"'), "Hero still links to featured research");
   assert.ok(html.includes('href="#publications"'), "Full-library links remain valid");
   const library = html.slice(html.indexOf('<section id="publications"'));
-  assert.ok(library.indexOf('id="paper-21"') < library.indexOf('id="paper-1"'), "accepted review leads the journal list");
+  assert.ok(library.indexOf('id="paper-21"') < library.indexOf('id="paper-1"'), "published review leads the journal list");
   const cv = renderCv();
-  assert.ok(cv.indexOf("A state-of-the-art review on wind-induced vibration mitigation") < cv.indexOf("Enhancement of wind resistance in long-span bridges"), "accepted review leads the CV journal list");
+  assert.ok(cv.indexOf("A state-of-the-art review on wind-induced vibration mitigation") < cv.indexOf("Enhancement of wind resistance in long-span bridges"), "published review leads the CV journal list");
   for (const [name, page] of [["homepage", html], ["CV", renderCv()]]) {
     assert.ok(page.includes("Postdoctoral Researcher") && page.includes("From Dec 2026"), `${name} shows the role and start date`);
     assert.ok(!/incoming|upcoming|forthcoming|will undertake|planned|expected/i.test(page), `${name} has no future-status qualifiers`);
@@ -40,14 +40,14 @@ test("homepage keeps section order and shares the updated profile with the CV", 
     assert.ok(page.includes("Prof. Qiusheng Li") && page.includes("floating offshore wind turbines"));
     assert.ok(page.includes("Wind-sensitive Structures") && page.includes('href="mailto:ruihongxie33@gmail.com"'));
     assert.ok(page.includes("31 Jul 2025"), `${name} shows the corrected award date`);
-    assert.ok(page.includes("A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies"), `${name} shows the accepted review`);
+    assert.ok(page.includes("A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies"), `${name} shows the published review`);
     assert.ok(page.includes("Nonlinear energy sink-based synergistic strategy for wind-induced vibration mitigation and energy harvesting in a long-span bridge"), `${name} shows the new manuscript`);
     assert.ok(!page.includes("CACAIE-D-26-01241"), `${name} does not disclose the manuscript tracking number`);
     assert.ok(page.includes("University of Toronto") && page.includes("Feb 2025 — Aug 2026"), "Historical visiting research is preserved");
     assert.ok(!page.includes("mail.utoronto.ca") && !page.includes("Bridge Wind Engineering &amp; Vibration Control"));
     assert.ok(!/\p{Script=Han}/u.test(page), `${name} remains English`);
   }
-  assert.ok(!renderCv().includes("Accepted papers"), "CV keeps the accepted review within Journal articles");
+  assert.ok(!renderCv().includes("Accepted papers"), "CV keeps the review within Journal articles");
   assert.ok(html.includes("07.31") && !html.includes("07.01"));
-  assert.ok(renderCv().replace(/<!--.*?-->/g, "").includes("Updated November 2026"));
+  assert.ok(renderCv().replace(/<!--.*?-->/g, "").includes("Updated December 2026"));
 });

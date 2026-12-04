@@ -49,7 +49,7 @@ function harness({ rejectClipboard = false } = {}) {
     window: { location, setTimeout: () => 1, clearTimeout() {}, requestAnimationFrame: fn => { frames.push(fn); return 1; }, cancelAnimationFrame() {}, addEventListener: (name, fn) => listeners.set(name, fn), removeEventListener() {} },
     document: { addEventListener() {}, removeEventListener() {} },
     navigator: { clipboard: { async writeText(value) { if (rejectClipboard) throw new Error("Permission denied"); copies.push(value); } } },
-    require(id) { if (id === "react") return hookReact; if (id === "./research") return { ...research, scrollToId: id => scrolls.push(id), downloadText: (...args) => downloads.push(args) }; return require(id); },
+    require(id) { if (id === "react") return hookReact; if (id === "./research") return { ...research, scrollToId: id => scrolls.push(id), downloadText: (...args) => downloads.push(args) }; if (id === "./ResearchFigure") return { __esModule: true, default: ({ paper }) => React.createElement("figure", { "data-paper-figure": paper.id }) }; return require(id); },
   });
   const request = { topic: "All", key: 0 };
   const render = (next = request) => { cursor = 0; effectIndex = 0; tree = exports.default({ request: next }); return tree; };
@@ -69,8 +69,13 @@ function harness({ rejectClipboard = false } = {}) {
 test("selected work links to published papers; the initial library is compact without losing records", () => {
   const view = harness();
   const selected = view.selected();
-  assert.equal((selected.match(/class="selected-paper"/g) || []).length, 3);
-  assert.ok(selected.includes('href="#paper-1"') && !selected.includes("Under review"));
+  assert.equal((selected.match(/class="selected-paper"/g) || []).length, 4);
+  const links = [...selected.matchAll(/href="\/my-academic-site\/papers\/(\d+)\.html"/g)].map(match => Number(match[1]));
+  assert.deepEqual([...new Set(links)], [21, 6, 2, 1], "The published review leads the owner's three earlier choices");
+  assert.equal((selected.match(/data-paper-figure=/g) || []).length, 4);
+  assert.ok(selected.includes('class="selected-chip">SELECTED</span>'));
+  assert.ok(!selected.includes("Under review") && !selected.includes("design optimization of a long-span bridge"));
+  assert.ok(selected.includes("Research question") && selected.includes("Approach"));
   view.render();
   assert.ok(view.button("Journal articles") && !view.button("Accepted"));
   assert.equal(view.all(node => node.type === "article").length, 32);
@@ -113,7 +118,7 @@ test("citation, BibTeX and share actions use real data and omit private query pa
   assert.ok(view.copies[0].startsWith("Zhao, L."));
   assert.ok(view.html().includes("Citation copied."));
   view.button("Download BibTeX ↓").props.onClick();
-  assert.ok(view.downloads[0][0].includes("@article{Xie2026_21"));
+  assert.ok(view.downloads[0][0].includes("@article{Xie2027_21"));
   await view.button("Copy link").props.onClick();
   await new Promise(setImmediate);
   assert.equal(view.copies[1], "http://127.0.0.1:4173/my-academic-site/#paper-21");

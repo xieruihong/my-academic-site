@@ -8,7 +8,21 @@
     "emailSecondary": "xrh@tongji.edu.cn",
     "status": "OPEN TO RESEARCH COLLABORATION",
     "statement": "Developing vibration-control and energy-harvesting strategies for wind-sensitive structures, including control of floating offshore wind turbines.",
-    "updated": "November 2026"
+    "aboutLead": {
+      "before": "My research connects ",
+      "emphasis": "wind engineering, nonlinear dynamics, and structural resilience",
+      "after": " to keep wind-sensitive structures safe, stable, and efficient."
+    },
+    "doctoralResearch": "I graduated with a PhD in Civil Engineering from Tongji University on 20 August 2026. During my doctoral studies, I conducted visiting research at the University of Toronto. My doctoral research focused on the theory, design, and experimental validation of nonlinear energy sink inerters for controlling vortex-induced vibrations, buffeting, and flutter in bridges.",
+    "currentResearch": "Postdoctoral Researcher at City University of Hong Kong (from December 2026), with Prof. Qiusheng Li as collaborating supervisor. Research focus: control of floating offshore wind turbines. My research builds on earlier work in bridge impact dynamics and structural protection at Hunan University and addresses vibration control and energy harvesting across wind-sensitive structures.",
+    "researchIntro": "From wind-induced response mechanisms and control devices to real-time hybrid testing and structural protection, I work towards safer, lighter, and more sustainable structures.",
+    "updated": "December 2026"
+  },
+  "metadata": {
+    "title": "Ruihong Xie | Wind-sensitive Structures & Vibration Control",
+    "description": "Ruihong Xie's academic website: wind-sensitive structures, vibration control, energy harvesting, and postdoctoral research on floating offshore wind turbines at City University of Hong Kong (from December 2026).",
+    "shareTitle": "Ruihong Xie — Wind-sensitive Structures & Vibration Control",
+    "shareDescription": "Vibration control and energy harvesting for wind-sensitive structures, including control of floating offshore wind turbines."
   },
   "links": {
     "scholar": "https://scholar.google.com/citations?user=34ISQHEAAAAJ&hl=en",
@@ -42,15 +56,24 @@
     },
     {
       "id": 21,
-      "year": 2026,
+      "year": 2027,
       "sortOrder": 0,
       "type": "Journal article",
       "title": "A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies",
-      "venue": "Engineering Structures · Accepted",
+      "venue": "Engineering Structures, 373: 124234",
       "authors": "Lin Zhao, Ruihong Xie*, Wei Cui, Kun Xu, Lin Chen, Xingliang Gao, Kaiming Bi, Xugang Hua, Oya Mercan, Dapeng Mei",
       "abstract": "A state-of-the-art review of passive mechanical strategies for mitigating wind-induced bridge vibrations.",
-      "tags": ["Accepted", "State-of-the-art Review", "Passive Control"],
-      "citation": "Zhao, L., Xie, R., Cui, W., Xu, K., Chen, L., Gao, X., Bi, K., Hua, X., Mercan, O., & Mei, D. (2026). A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies. Engineering Structures. Accepted for publication."
+      "story": {
+        "question": "Which passive mechanical strategies can mitigate wind-induced vibrations in bridges?",
+        "approach": "Synthesize the published research on passive mechanical control strategies for bridges.",
+        "scope": "A state-of-the-art review of wind-induced bridge vibration mitigation."
+      },
+      "tags": ["State-of-the-art Review", "Passive Control", "Bridge Wind Engineering"],
+      "citation": "Zhao, L., Xie, R., Cui, W., Xu, K., Chen, L., Gao, X., Bi, K., Hua, X., Mercan, O., & Mei, D. (2027). A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies. Engineering Structures, 373, 124234. https://doi.org/10.1016/j.engstruct.2026.124234",
+      "doi": "10.1016/j.engstruct.2026.124234",
+      "publisherUrl": "https://www.sciencedirect.com/science/article/pii/S0141029626021486",
+      "featured": true,
+      "featuredOrder": 1
     },
     {
       "id": 22,
@@ -82,10 +105,16 @@
       "venue": "Journal of Wind Engineering and Industrial Aerodynamics, 273: 106455",
       "authors": "Ruihong Xie, Oya Mercan, Peng Liu, Kun Xu, Lin Chen, Lin Zhao*",
       "abstract": "Improving the buffeting and flutter performance of long-span bridges using nonlinear energy sink inerters.",
+      "story": {
+        "question": "How can a long-span bridge respond more safely to buffeting and flutter?",
+        "approach": "Study nonlinear energy sink inerters as a passive mechanical control strategy.",
+        "scope": "Wind resistance under buffeting and flutter, as reported in the published article."
+      },
       "tags": ["Buffeting", "Flutter", "NESI"],
       "citation": "Xie, R., Mercan, O., Liu, P., Xu, K., Chen, L., & Zhao, L. (2026). Enhancement of wind resistance in long-span bridges against buffeting and flutter using nonlinear energy sink inerters. Journal of Wind Engineering and Industrial Aerodynamics, 273, 106455.",
       "doi": "10.1016/j.jweia.2026.106455",
-      "featured": true
+      "featured": true,
+      "featuredOrder": 4
     },
     {
       "id": 2,
@@ -95,10 +124,16 @@
       "venue": "Engineering Structures, 357: 122529",
       "authors": "Ruihong Xie, Muhammet Calayir, Oya Mercan, Lin Zhao*",
       "abstract": "Real-time hybrid experiments investigating vortex-induced vibration mitigation in a long-span bridge using a nonlinear energy sink inerter.",
+      "story": {
+        "question": "Can a nonlinear energy sink inerter mitigate bridge vortex-induced vibration in a hybrid test?",
+        "approach": "Use real-time hybrid simulation to investigate the bridge–control-device interaction.",
+        "scope": "Experimental investigation of vortex-induced vibration mitigation."
+      },
       "tags": ["Real-time Hybrid Simulation", "VIV", "NESI"],
       "citation": "Xie, R., Calayir, M., Mercan, O., & Zhao, L. (2026). Experimental investigation of vortex-induced vibration mitigation of a long-span bridge with nonlinear energy sink inerter using real-time hybrid simulation. Engineering Structures, 357, 122529.",
       "doi": "10.1016/j.engstruct.2026.122529",
-      "featured": true
+      "featured": true,
+      "featuredOrder": 3
     },
     {
       "id": 3,
@@ -110,8 +145,7 @@
       "abstract": "Vortex-induced vibration mitigation and design optimization for long-span bridges equipped with multiple nonlinear energy sink inerters.",
       "tags": ["Design Optimization", "VIV", "Multiple NESIs"],
       "citation": "Xie, R., Mercan, O., Xu, K., & Zhao, L. (2026). Vortex-induced vibration mitigation and design optimization of a long-span bridge using multiple nonlinear energy sink inerters. Structural Control and Health Monitoring, 2026(1), 3090584.",
-      "doi": "10.1155/stc/3090584",
-      "featured": true
+      "doi": "10.1155/stc/3090584"
     },
     {
       "id": 4,
@@ -145,10 +179,16 @@
       "venue": "Journal of Wind Engineering and Industrial Aerodynamics, 265: 106193",
       "authors": "Ruihong Xie, Kun Xu, Peng Liu, Zilong Wang, Lin Zhao*",
       "abstract": "A theoretical framework and engineering applications for nonlinear energy sink inerters in long-span bridges.",
+      "story": {
+        "question": "How can a nonlinear energy sink inerter be modeled for bridge vortex-induced vibration control?",
+        "approach": "Develop a theoretical framework and connect it to an engineering application.",
+        "scope": "Vortex-induced vibration in long-span bridges."
+      },
       "tags": ["Theoretical Framework", "VIV", "Application"],
       "citation": "Xie, R., Xu, K., Liu, P., Wang, Z., & Zhao, L. (2025). Vortex-induced vibration mitigation in long-span bridges using a nonlinear energy sink inerter: Theoretical framework and application. Journal of Wind Engineering and Industrial Aerodynamics, 265, 106193.",
       "doi": "10.1016/j.jweia.2025.106193",
-      "featured": true
+      "featured": true,
+      "featuredOrder": 2
     },
     {
       "id": 7,

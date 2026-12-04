@@ -30,11 +30,11 @@ export default function VisitorStats() {
     <section className="visitor-stats" aria-label="Website visit statistics" aria-busy={state.status === "loading"}>
       <dl className="visitor-counts">
         <div>
-          <dt>Total views</dt>
+          <dt>Total page views</dt>
           <dd>{state.status === "ready" ? numberFormat.format(state.counts.total) : "—"}</dd>
         </div>
         <div>
-          <dt>Views today</dt>
+          <dt>Page views today</dt>
           <dd>{state.status === "ready" ? numberFormat.format(state.counts.today) : "—"}</dd>
         </div>
       </dl>

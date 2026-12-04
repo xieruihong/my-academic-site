@@ -35,7 +35,7 @@ function harness(result, privacy = {}) {
 test("initial markup is readable, uses unknown placeholders, and never tracks during prerender", () => {
   const view = harness({ status: "ready", counts: { total: 1000, today: 10 } });
   const html = view.render();
-  assert.ok(html.includes("Total views") && html.includes("Views today"));
+  assert.ok(html.includes("Total page views") && html.includes("Page views today"));
   assert.equal((html.match(/<dd>—<\/dd>/g) || []).length, 2);
   assert.ok(html.includes('aria-busy="true"'));
   assert.equal(view.calls.length, 0);

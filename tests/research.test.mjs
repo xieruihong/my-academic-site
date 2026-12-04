@@ -5,14 +5,14 @@ import { emptyFilters, filterPublications, toBibTeX, topics } from "../src/resea
 
 const papers = JSON.parse(readFileSync(new URL("../content/site-content.json", import.meta.url))).publications;
 
-test("default library retains every output and puts the latest accepted review first", () => {
+test("default library retains every output and puts the published review first", () => {
   const ordered = filterPublications(papers, emptyFilters);
   assert.equal(ordered.length, papers.length);
   assert.equal(ordered[0].id, 21);
   assert.equal(filterPublications(papers, { ...emptyFilters, type: "Journal article" })[0].id, 21);
   const firstReview = ordered.findIndex(paper => paper.type === "Under review");
   assert.ok(ordered.slice(0, firstReview).every(paper => paper.type === "Journal article"));
-  assert.ok(ordered.findIndex(paper => paper.id === 21) < firstReview, "accepted paper is listed with journal articles");
+  assert.ok(ordered.findIndex(paper => paper.id === 21) < firstReview, "published paper is listed with journal articles");
   assert.equal(papers[0].id, 19, "source ordering is not mutated");
 });
 
@@ -43,16 +43,19 @@ test("BibTeX preserves authors, DOI and review status without invented publicati
   assert.ok(!article.includes("pages ="));
 });
 
-test("accepted review and new manuscript keep distinct statuses and citation metadata", () => {
-  const accepted = papers.find(paper => paper.id === 21);
+test("published review and new manuscript keep distinct statuses and citation metadata", () => {
+  const published = papers.find(paper => paper.id === 21);
   const submitted = papers.find(paper => paper.id === 32);
-  assert.equal(accepted.type, "Journal article");
-  assert.equal(accepted.title, "A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies");
-  assert.ok(accepted.venue.includes("Engineering Structures") && !accepted.doi);
+  assert.equal(published.type, "Journal article");
+  assert.equal(published.year, 2027);
+  assert.equal(published.title, "A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies");
+  assert.ok(published.venue.includes("Engineering Structures, 373: 124234") && !published.venue.includes("Accepted"));
+  assert.equal(published.doi, "10.1016/j.engstruct.2026.124234");
+  assert.equal(published.publisherUrl, "https://www.sciencedirect.com/science/article/pii/S0141029626021486");
   assert.ok(filterPublications(papers, { ...emptyFilters, type: "Journal article" }).some(paper => paper.id === 21));
-  const acceptedBib = toBibTeX(accepted);
-  assert.ok(acceptedBib.startsWith("@article{Xie2026_21,"));
-  assert.ok(acceptedBib.includes("journal = {Engineering Structures}") && acceptedBib.includes("Accepted"));
+  const publishedBib = toBibTeX(published);
+  assert.ok(publishedBib.startsWith("@article{Xie2027_21,"));
+  assert.ok(publishedBib.includes("journal = {Engineering Structures}") && publishedBib.includes("doi = {10.1016/j.engstruct.2026.124234}"));
   assert.equal(submitted.type, "Under review");
   assert.ok(submitted.venue.includes("Computer-Aided Civil and Infrastructure Engineering"));
   assert.equal(submitted.authors, "Ruihong Xie, Qiusheng Li, Changjiang Wang, Xiangyang Wu, Zilong Wang, Oya Mercan, Lin Zhao*");

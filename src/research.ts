@@ -10,8 +10,14 @@ export type Publication = {
   tags: string[];
   citation: string;
   doi?: string;
+  publisherUrl?: string;
   featured?: boolean;
+  featuredOrder?: number;
+  story?: { question: string; approach: string; scope: string };
 };
+
+export const paperPagePath = (id: number) => `/my-academic-site/papers/${id}.html`;
+export const selectedPapers = (papers: Publication[]) => papers.filter(paper => paper.featured && paper.type === "Journal article").sort((a, b) => (a.featuredOrder ?? 999) - (b.featuredOrder ?? 999));
 
 export const topics = [
   { id: "wind", label: "Wind engineering", matches: /wind|vortex|buffeting|flutter|aerodynamic|shear flow|\bVIV\b/i },
