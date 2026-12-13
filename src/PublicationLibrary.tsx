@@ -18,17 +18,22 @@ export function SelectedPublications() {
       <div className="selected-panel">
         <div className="section-heading split-heading">
           <div><p className="eyebrow">SELECTED PUBLICATIONS</p><h2>Research in focus.</h2></div>
-          <a className="text-link" href="#publications">Browse all research outputs <span aria-hidden="true">↓</span></a>
+          <a className="text-link" href="#publications">Browse all research outputs</a>
         </div>
         <div className="selected-grid">
           {selectedPapers(papers).map(paper => (
             <article className="selected-paper" key={paper.id}>
-              <div className="selected-meta"><span>{paper.year} · {paper.id === 21 ? "REVIEW ARTICLE" : "JOURNAL ARTICLE"}</span>{paper.id === 21 && <span className="selected-chip">SELECTED</span>}</div>
               <ResearchFigure paper={paper} compact />
-              <p className="selected-venue">{paper.venue.split(",")[0]}</p>
-              <h3><a href={paperPagePath(paper.id)}>{paper.title}</a></h3>
-              {paper.story ? <dl className="selected-story"><div><dt>Research question</dt><dd>{paper.story.question}</dd></div><div><dt>Approach</dt><dd>{paper.story.approach}</dd></div></dl> : <p className="selected-contribution">{paper.abstract}</p>}
-              <div className="selected-bottom"><a href={paperPagePath(paper.id)}>Read research overview</a><a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" aria-label={`Open DOI for ${paper.title}`}>DOI</a></div>
+              <div className="selected-text">
+                <div className="selected-meta">
+                  <span className="selected-chip">SELECTED</span>
+                  <span>{paper.year} · {paper.id === 21 ? "Review article" : "Journal article"}</span>
+                </div>
+                <p className="selected-venue">{paper.venue.split(",")[0]}</p>
+                <h3><a href={paperPagePath(paper.id)}>{paper.title}</a></h3>
+                <p className="selected-contribution">{paper.abstract}</p>
+                <div className="selected-bottom"><a href={paperPagePath(paper.id)}>Research overview</a><a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer" aria-label={`Open DOI for ${paper.title}`}>DOI</a></div>
+              </div>
             </article>
           ))}
         </div>
@@ -132,8 +137,8 @@ export default function PublicationLibrary({ request }: { request: { topic: stri
               <p className="detail-label">RESEARCH SUMMARY</p><p>{paper.abstract}</p>
               <div className="tags">{paper.tags.map(tag => <span key={tag}>{tag}</span>)}</div>
               <div className="paper-actions">
-                {paper.doi && <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer">View publication ↗</a>}
-                {paper.publisherUrl && <a href={paper.publisherUrl} target="_blank" rel="noreferrer">Publisher page ↗</a>}
+                {paper.doi && <a href={`https://doi.org/${paper.doi}`} target="_blank" rel="noreferrer">View publication</a>}
+                {paper.publisherUrl && <a href={paper.publisherUrl} target="_blank" rel="noreferrer">Publisher page</a>}
                 {paper.story && <a href={paperPagePath(paper.id)}>Research overview</a>}
                 <button onClick={() => void copy(paper.citation, "Citation")}>Copy citation</button>
                 <button onClick={() => downloadText(toBibTeX(paper), `Xie-${paper.year}-${paper.id}.bib`, "application/x-bibtex;charset=utf-8")}>Download BibTeX ↓</button>

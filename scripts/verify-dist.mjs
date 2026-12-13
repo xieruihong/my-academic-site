@@ -11,7 +11,11 @@ const verify = (condition, message) => { if (!condition) errors.push(message); }
 for (const [label, html] of [["homepage", homepage], ["CV", cv]]) {
   verify(!html.includes("__SITE_"), `${label} still has metadata placeholders`);
   verify(html.includes(content.profile.name), `${label} is missing the profile name`);
+  const addresses = [...html.matchAll(/href="mailto:([^"]+)"/g)].map(match => match[1]);
+  verify(addresses[0] === content.profile.email && addresses.includes(content.profile.emailSecondary), `${label} has incorrect contact links`);
 }
+verify(homepage.includes(`"email":"mailto:${content.profile.email}"`), "Incorrect email in profile metadata");
+verify(homepage.includes('id="collaborators"'), "Missing collaboration network");
 verify(homepage.includes('<meta property="og:image"'), "homepage has no social preview image");
 verify(homepage.includes('"@type":"Person"'), "homepage has no Person structured data");
 
@@ -20,6 +24,9 @@ let preceding = -1;
 for (const paper of featured) {
   const pagePath = `papers/${paper.id}.html`;
   const page = await readFile(`dist/${pagePath}`, "utf8");
+  const { pii, number } = paper.story.figure;
+  const image = `https://ars.els-cdn.com/content/image/1-s2.0-${pii}-gr${number}.jpg`;
+  verify(page.includes(image) && selected.includes(image), `Missing source figure for ${paper.id}`);
   const position = selected.indexOf(`/my-academic-site/${pagePath}`);
   verify(position > preceding, `featured paper ${paper.id} is missing or out of order`);
   preceding = position;

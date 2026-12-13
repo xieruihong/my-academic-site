@@ -17,7 +17,7 @@ test("homepage keeps section order and shares the updated profile with the CV", 
   const { render, renderCv } = await server.ssrLoadModule("/src/entry-server.tsx");
   const html = render();
   const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(sections, ["top", "about", "research", "selected", "publications", "experience", "news"]);
+  assert.deepEqual(sections, ["top", "about", "research", "selected", "publications", "collaborators", "experience", "news"]);
   const liveFeed = html.indexOf("Latest research &amp; citations");
   const selected = html.indexOf('<section id="selected"');
   assert.ok(liveFeed >= 0 && liveFeed < selected);
@@ -38,7 +38,10 @@ test("homepage keeps section order and shares the updated profile with the CV", 
     assert.ok(!/incoming|upcoming|forthcoming|will undertake|planned|expected/i.test(page), `${name} has no future-status qualifiers`);
     assert.ok(page.includes("City University of Hong Kong") && page.includes("Dec 2026"));
     assert.ok(page.includes("Prof. Qiusheng Li") && page.includes("floating offshore wind turbines"));
-    assert.ok(page.includes("Wind-sensitive Structures") && page.includes('href="mailto:ruihongxie33@gmail.com"'));
+    assert.ok(page.includes("Wind-sensitive Structures"));
+    const contacts = [...page.matchAll(/href="mailto:([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual([...new Set(contacts)], ["ruihoxie@cityu.edu.hk", "ruihongxie33@gmail.com"]);
+    assert.ok(!page.includes("@tongji.edu.cn"));
     assert.ok(page.includes("31 Jul 2025"), `${name} shows the corrected award date`);
     assert.ok(page.includes("A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies"), `${name} shows the published review`);
     assert.ok(page.includes("Nonlinear energy sink-based synergistic strategy for wind-induced vibration mitigation and energy harvesting in a long-span bridge"), `${name} shows the new manuscript`);

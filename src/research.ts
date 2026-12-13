@@ -13,7 +13,13 @@ export type Publication = {
   publisherUrl?: string;
   featured?: boolean;
   featuredOrder?: number;
-  story?: { question: string; approach: string; scope: string };
+  story?: {
+    headline: string;
+    question: string;
+    approach: string;
+    scope: string;
+    figure: { pii: string; number: number; caption: string };
+  };
 };
 
 export const paperPagePath = (id: number) => `/my-academic-site/papers/${id}.html`;

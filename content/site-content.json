@@ -4,8 +4,8 @@
     "title": "PhD · Wind-sensitive Structures & Vibration Control",
     "affiliation": "Postdoctoral Researcher · City University of Hong Kong · From December 2026",
     "location": "Hong Kong · From December 2026",
-    "email": "ruihongxie33@gmail.com",
-    "emailSecondary": "xrh@tongji.edu.cn",
+    "email": "ruihoxie@cityu.edu.hk",
+    "emailSecondary": "ruihongxie33@gmail.com",
     "status": "OPEN TO RESEARCH COLLABORATION",
     "statement": "Developing vibration-control and energy-harvesting strategies for wind-sensitive structures, including control of floating offshore wind turbines.",
     "aboutLead": {
@@ -62,11 +62,17 @@
       "title": "A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies",
       "venue": "Engineering Structures, 373: 124234",
       "authors": "Lin Zhao, Ruihong Xie*, Wei Cui, Kun Xu, Lin Chen, Xingliang Gao, Kaiming Bi, Xugang Hua, Oya Mercan, Dapeng Mei",
-      "abstract": "A state-of-the-art review of passive mechanical strategies for mitigating wind-induced bridge vibrations.",
+      "abstract": "The review compares four ways to control wind-induced motion in bridge decks, cables, hangers and towers. Engineers routinely use damping and resonance tuning. Inerters and nonlinear energy sinks still need more testing on full-scale bridges.",
       "story": {
-        "question": "Which passive mechanical strategies can mitigate wind-induced vibrations in bridges?",
-        "approach": "Synthesize the published research on passive mechanical control strategies for bridges.",
-        "scope": "A state-of-the-art review of wind-induced bridge vibration mitigation."
+        "headline": "Four approaches to passive control",
+        "question": "Which passive devices suit each type of wind-induced bridge motion?",
+        "approach": "The review groups devices by how they dissipate energy, tune resonance, amplify inertia or transfer energy through nonlinear motion.",
+        "scope": "The comparison covers buffeting, vortex shedding, flutter, galloping and rain–wind vibration.",
+        "figure": {
+          "pii": "S0141029626021486",
+          "number": 1,
+          "caption": "Roadmap of the review, from bridge vibration mechanisms to four families of passive control devices."
+        }
       },
       "tags": ["State-of-the-art Review", "Passive Control", "Bridge Wind Engineering"],
       "citation": "Zhao, L., Xie, R., Cui, W., Xu, K., Chen, L., Gao, X., Bi, K., Hua, X., Mercan, O., & Mei, D. (2027). A state-of-the-art review on wind-induced vibration mitigation of bridges using passive mechanical control strategies. Engineering Structures, 373, 124234. https://doi.org/10.1016/j.engstruct.2026.124234",
@@ -104,11 +110,17 @@
       "title": "Enhancement of wind resistance in long-span bridges against buffeting and flutter using nonlinear energy sink inerters",
       "venue": "Journal of Wind Engineering and Industrial Aerodynamics, 273: 106455",
       "authors": "Ruihong Xie, Oya Mercan, Peng Liu, Kun Xu, Lin Chen, Lin Zhao*",
-      "abstract": "Improving the buffeting and flutter performance of long-span bridges using nonlinear energy sink inerters.",
+      "abstract": "In the 1,650 m bridge model, two optimized devices cut vertical RMS buffeting by about 25–40% and torsional response by 10–20%. The critical flutter wind speed rose by 26.5%.",
       "story": {
-        "question": "How can a long-span bridge respond more safely to buffeting and flutter?",
-        "approach": "Study nonlinear energy sink inerters as a passive mechanical control strategy.",
-        "scope": "Wind resistance under buffeting and flutter, as reported in the published article."
+        "headline": "Buffeting and flutter resistance",
+        "question": "Can one control strategy reduce buffeting and raise the flutter threshold?",
+        "approach": "The study couples wind loads and bridge motion in a time-domain model with two nonlinear energy sink inerters.",
+        "scope": "The analysis covers turbulent winds and varying structural and wind conditions on a 1,650 m suspension bridge.",
+        "figure": {
+          "pii": "S0167610526001248",
+          "number": 1,
+          "caption": "Suspension bridge model showing how the nonlinear energy sink and inerter connect to the deck."
+        }
       },
       "tags": ["Buffeting", "Flutter", "NESI"],
       "citation": "Xie, R., Mercan, O., Liu, P., Xu, K., Chen, L., & Zhao, L. (2026). Enhancement of wind resistance in long-span bridges against buffeting and flutter using nonlinear energy sink inerters. Journal of Wind Engineering and Industrial Aerodynamics, 273, 106455.",
@@ -123,11 +135,17 @@
       "title": "Experimental investigation of vortex-induced vibration mitigation of a long-span bridge with nonlinear energy sink inerter using real-time hybrid simulation",
       "venue": "Engineering Structures, 357: 122529",
       "authors": "Ruihong Xie, Muhammet Calayir, Oya Mercan, Lin Zhao*",
-      "abstract": "Real-time hybrid experiments investigating vortex-induced vibration mitigation in a long-span bridge using a nonlinear energy sink inerter.",
+      "abstract": "In hybrid tests the largest reduction in vibration amplitude reached 99% within the lock-in region. Friction and gear backlash helped the initial motion decay faster while preserving steady-state performance.",
       "story": {
-        "question": "Can a nonlinear energy sink inerter mitigate bridge vortex-induced vibration in a hybrid test?",
-        "approach": "Use real-time hybrid simulation to investigate the bridge–control-device interaction.",
-        "scope": "Experimental investigation of vortex-induced vibration mitigation."
+        "headline": "Testing an inerter in real time",
+        "question": "How do friction and gear backlash affect vibration control?",
+        "approach": "The simulation coupled a physical rack-and-pinion inerter to a numerical model of the bridge and nonlinear energy sink in real time.",
+        "scope": "The tests varied wind speed, initial amplitude and natural frequency. The 99% reduction was the best case.",
+        "figure": {
+          "pii": "S0141029626004426",
+          "number": 3,
+          "caption": "Real-time coupling of a numerical bridge and nonlinear energy sink with a physical rack-and-pinion inerter."
+        }
       },
       "tags": ["Real-time Hybrid Simulation", "VIV", "NESI"],
       "citation": "Xie, R., Calayir, M., Mercan, O., & Zhao, L. (2026). Experimental investigation of vortex-induced vibration mitigation of a long-span bridge with nonlinear energy sink inerter using real-time hybrid simulation. Engineering Structures, 357, 122529.",
@@ -178,11 +196,17 @@
       "title": "Vortex-induced vibration mitigation in long-span bridges using a nonlinear energy sink inerter: Theoretical framework and application",
       "venue": "Journal of Wind Engineering and Industrial Aerodynamics, 265: 106193",
       "authors": "Ruihong Xie, Kun Xu, Peng Liu, Zilong Wang, Lin Zhao*",
-      "abstract": "A theoretical framework and engineering applications for nonlinear energy sink inerters in long-span bridges.",
+      "abstract": "At Xihoumen Bridge, field observations identified four vortex-induced vibration frequencies between 0.1831 and 0.3265 Hz. The proposed design combines quasi-zero stiffness with an inerter to limit static deflection and suppress motion across a range of frequencies.",
       "story": {
-        "question": "How can a nonlinear energy sink inerter be modeled for bridge vortex-induced vibration control?",
-        "approach": "Develop a theoretical framework and connect it to an engineering application.",
-        "scope": "Vortex-induced vibration in long-span bridges."
+        "headline": "Low-frequency vibration control",
+        "question": "How can an absorber fit inside a shallow deck when the bridge moves so slowly?",
+        "approach": "The model combines quasi-zero stiffness with an inerter. An averaging method reveals which steady responses are stable.",
+        "scope": "The reference bridge has a 1,650 m main span and a girder depth of 3.51 m.",
+        "figure": {
+          "pii": "S0167610525001898",
+          "number": 19,
+          "caption": "Xihoumen Bridge geometry and the cross-section of its twin-box girder."
+        }
       },
       "tags": ["Theoretical Framework", "VIV", "Application"],
       "citation": "Xie, R., Xu, K., Liu, P., Wang, Z., & Zhao, L. (2025). Vortex-induced vibration mitigation in long-span bridges using a nonlinear energy sink inerter: Theoretical framework and application. Journal of Wind Engineering and Industrial Aerodynamics, 265, 106193.",

@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import siteContentData from "../content/site-content.json";
+import Coastline from "./Coastline";
+import CollaborationMap from "./CollaborationMap";
 import VisitorStats from "./VisitorStats";
 import PublicationLibrary, { SelectedPublications } from "./PublicationLibrary";
 import { scrollToId, topics, type Publication } from "./research";
@@ -265,7 +267,7 @@ function LiveResearchFeed() {
         ))}
       </div>
       <div className="live-foot">
-        <span>Sources: ORCID + OpenAlex · <a href={LINKS.scholar} target="_blank" rel="noreferrer">Google Scholar ↗</a></span>
+        <span>Sources: ORCID + OpenAlex · <a href={LINKS.scholar} target="_blank" rel="noreferrer">Google Scholar</a></span>
         <span role="status">{status === "fallback" ? "ORCID unavailable · Showing curated records" : status === "stale" ? `ORCID refresh unavailable · Last successful sync: ${syncedAt}` : hasSynced.current ? `ORCID checked: ${syncedAt}` : "Connecting to public research records…"}</span>
       </div>
       <p className="feed-citation-status" role="status">{citationStatus} Citation counts may differ from Google Scholar.</p>
@@ -355,7 +357,7 @@ export default function Home() {
     let frame = 0;
     const updateSection = () => {
       frame = 0;
-      const ids = ["top", "about", "research", "selected", "publications", "experience", "news", "contact"];
+      const ids = ["top", "about", "research", "selected", "publications", "collaborators", "experience", "news", "contact"];
       let current = "top";
       for (const id of ids) { if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 150) current = id; }
       setActiveSection(current === "selected" ? "publications" : current);
@@ -405,7 +407,7 @@ export default function Home() {
           RX<span>·</span>
         </a>
         <nav id="main-navigation" className={menuOpen ? "open" : ""} aria-label="Main navigation">
-          {[["about", "About"], ["research", "Research"], ["publications", "Publications"], ["experience", "Experience"], ["news", "News"], ["contact", "Contact"]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={closeMenu} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
+          {[["about", "About"], ["research", "Research"], ["publications", "Publications"], ["collaborators", "Collaborators"], ["experience", "Experience"], ["news", "News"], ["contact", "Contact"]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={closeMenu} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
         </nav>
         <div className="header-actions">
           <button
@@ -430,26 +432,19 @@ export default function Home() {
       </header>
 
       <section id="top" className="hero">
-        <div className="hero-kicker">
-          <span className="status-dot" aria-hidden="true" />
-          {PROFILE.status} · 2026
-        </div>
-        <div className="hero-grid">
-          <div className="hero-title-wrap">
-            <p className="hero-prefix">Academic profile</p>
-            <h1><span>RUIHONG</span><span className="hero-last-name">XIE</span></h1>
-          </div>
-          <div className="hero-intro">
-            <p className="role">{PROFILE.title}</p>
-            <p className="hero-statement">{PROFILE.statement}</p>
-            <div className="hero-actions"><a href="#selected" className="primary-link">Selected publications <span aria-hidden="true">↓</span></a><a href="./cv.html" className="secondary-link">View CV <span aria-hidden="true">↗</span></a><a href={`mailto:${PROFILE.email}`} className="secondary-link">Contact <span aria-hidden="true">↗</span></a></div>
+        <div className="hero-copy">
+          <p className="hero-kicker"><span className="status-dot" aria-hidden="true" />{PROFILE.status}</p>
+          <h1>{PROFILE.name.split(" ")[0]} <em>{PROFILE.name.split(" ").slice(1).join(" ")}</em></h1>
+          <p className="role">{PROFILE.title}</p>
+          <p className="hero-affiliation">{PROFILE.affiliation}</p>
+          <p className="hero-statement">{PROFILE.statement}</p>
+          <div className="hero-actions">
+            <a href="#selected" className="primary-link">Selected publications</a>
+            <a href="./cv.html" className="secondary-link">View CV</a>
+            <a href={`mailto:${PROFILE.email}`} className="secondary-link">Contact</a>
           </div>
         </div>
-        <div className="hero-footer">
-          <span>{PROFILE.affiliation}</span>
-          <span>{PROFILE.location}</span>
-          <span>STRUCTURES · WIND · CONTROL</span>
-        </div>
+        <Coastline />
       </section>
 
       <section id="about" className="section about-section">
@@ -466,10 +461,10 @@ export default function Home() {
             <p>{PROFILE.currentResearch}</p>
           </div>
           <div className="profile-links">
-            <a href={LINKS.scholar} target="_blank" rel="noreferrer">Google Scholar ↗</a>
-            <a href={LINKS.orcid} target="_blank" rel="noreferrer">ORCID ↗</a>
-            <a href={LINKS.researchGate} target="_blank" rel="noreferrer">ResearchGate ↗</a>
-            <a href="https://github.com/xieruihong" target="_blank" rel="noreferrer">GitHub ↗</a>
+            <a href={LINKS.scholar} target="_blank" rel="noreferrer">Google Scholar</a>
+            <a href={LINKS.orcid} target="_blank" rel="noreferrer">ORCID</a>
+            <a href={LINKS.researchGate} target="_blank" rel="noreferrer">ResearchGate</a>
+            <a href="https://github.com/xieruihong" target="_blank" rel="noreferrer">GitHub</a>
           </div>
         </div>
       </section>
@@ -492,7 +487,7 @@ export default function Home() {
               <h3>{area.title}</h3>
               <p className="focus-text">{area.text}</p>
               <button aria-label={`View publications about ${area.title}`} onClick={() => { setTopicRequest(current => ({ topic: topics[index].id, key: current.key + 1 })); window.history.replaceState(null, "", "#publications"); scrollToId("publications"); }}>
-                View related work <span aria-hidden="true">↓</span>
+                View related work
               </button>
             </article>
           ))}
@@ -510,6 +505,7 @@ export default function Home() {
 
       <SelectedPublications />
       <PublicationLibrary request={topicRequest} />
+      <CollaborationMap papers={publications} owner={PROFILE.name} />
       <AcademicPath />
 
       <section id="news" className="section updates-section">
@@ -525,7 +521,7 @@ export default function Home() {
             <article key={`${update.year}-${update.date}-${update.kind}`}>
               <time><strong>{update.date}</strong><span>{update.year}</span></time>
               <span className="update-kind">{update.kind}</span>
-              <p>{update.href ? <a href={update.href}>{update.text} <span aria-hidden="true">→</span></a> : update.text}</p>
+              <p>{update.href ? <a href={update.href}>{update.text}</a> : update.text}</p>
             </article>
           ))}
         </div>
@@ -536,13 +532,13 @@ export default function Home() {
           <p className="eyebrow">RESEARCH COLLABORATION</p>
           <h2>Let's tackle the challenges of <em>wind & vibration.</em></h2>
           <button className="email-button" onClick={() => void copyEmail()}>
-            {emailCopied ? "Email copied ✓" : "Copy email"}<span>↗</span>
+            {emailCopied ? "Email copied" : "Copy primary email"}
           </button>
           <p role="status" className="email-feedback">{emailError ? `Copy unavailable. Select the email address below, or use its email link.` : emailCopied ? "Email address copied." : ""}</p>
         </div>
         <div className="contact-lines">
-          <a href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
-          <a href={`mailto:${PROFILE.emailSecondary}`}>{PROFILE.emailSecondary}</a>
+          <a href={`mailto:${PROFILE.email}`}><span>Primary · CityUHK</span>{PROFILE.email}</a>
+          <a href={`mailto:${PROFILE.emailSecondary}`}><span>Secondary · Personal</span>{PROFILE.emailSecondary}</a>
         </div>
         <div className="footer-bottom">
           <div><strong>{PROFILE.name}</strong><span>STRUCTURES · WIND · VIBRATION</span></div>
@@ -550,7 +546,7 @@ export default function Home() {
           <div className="social-links">
             <a href={LINKS.scholar} target="_blank" rel="noreferrer">SCHOLAR</a>
             <a href={LINKS.orcid} target="_blank" rel="noreferrer">ORCID</a>
-            <a href="#top">TOP ↑</a>
+            <a href="#top">Back to top</a>
           </div>
         </div>
         <VisitorStats />

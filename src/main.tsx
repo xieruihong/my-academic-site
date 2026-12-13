@@ -4,6 +4,8 @@ import Cv from "./Cv";
 import PaperDetail from "./PaperDetail";
 import "./globals.css";
 import "./refinements.css";
+import "./network.css";
+import "./figures.css";
 
 const root = document.getElementById("root")!;
 const paperMatch = window.location.pathname.match(/\/papers\/(\d+)\.html$/);

@@ -18,6 +18,10 @@ export default defineConfig({
       return Object.entries(values).reduce((result, [token, value]) => result.replaceAll(token, escapeHtml(value)), html);
     },
   }],
-  server: { host: "127.0.0.1" },
+  server: {
+    host: "127.0.0.1",
+    // Native file events can miss edits made outside the local preview process.
+    watch: { usePolling: true, interval: 700, ignored: ["**/dist/**"] },
+  },
   preview: { host: "127.0.0.1" },
 });

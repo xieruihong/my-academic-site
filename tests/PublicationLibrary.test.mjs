@@ -75,7 +75,7 @@ test("selected work links to published papers; the initial library is compact wi
   assert.equal((selected.match(/data-paper-figure=/g) || []).length, 4);
   assert.ok(selected.includes('class="selected-chip">SELECTED</span>'));
   assert.ok(!selected.includes("Under review") && !selected.includes("design optimization of a long-span bridge"));
-  assert.ok(selected.includes("Research question") && selected.includes("Approach"));
+  assert.ok(selected.includes("Research overview") && selected.includes("26.5%"));
   view.render();
   assert.ok(view.button("Journal articles") && !view.button("Accepted"));
   assert.equal(view.all(node => node.type === "article").length, 32);

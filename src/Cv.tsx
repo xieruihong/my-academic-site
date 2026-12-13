@@ -23,10 +23,13 @@ export default function Cv() {
     }
   };
   return <main className="cv-page">
-    <div className="cv-toolbar"><a href="./">← Academic homepage</a><button onClick={() => void printCv()} disabled={preparing}>{preparing ? "Preparing photo…" : "Print / Save as PDF"}</button></div>
+    <div className="cv-toolbar"><a href="./">Academic homepage</a><button onClick={() => void printCv()} disabled={preparing}>{preparing ? "Preparing photo…" : "Print / Save as PDF"}</button></div>
     {printError && <p className="cv-print-error" role="alert">{printError}</p>}
     <header className="cv-header">
-      <div className="cv-header-copy"><p className="eyebrow">CURRICULUM VITAE</p><h1>{content.profile.name}</h1><p>{content.profile.title}</p><p>{content.profile.affiliation}</p><div className="cv-contact"><a href={`mailto:${content.profile.email}`}>{content.profile.email}</a><a href={content.links.scholar}>Google Scholar</a><a href={content.links.orcid}>ORCID</a></div><p className="cv-note">Public academic profile · Updated {content.profile.updated}</p></div>
+      <div className="cv-header-copy"><p className="eyebrow">CURRICULUM VITAE</p><h1>{content.profile.name}</h1><p>{content.profile.title}</p><p>{content.profile.affiliation}</p><div className="cv-contact">
+        <a href={`mailto:${content.profile.email}`}><strong>{content.profile.email}</strong></a>
+        <a href={`mailto:${content.profile.emailSecondary}`}>{content.profile.emailSecondary}</a>
+        <a href={content.links.scholar}>Google Scholar</a><a href={content.links.orcid}>ORCID</a></div><p className="cv-note">Public academic profile · Updated {content.profile.updated}</p></div>
       <img {...profilePhoto} className="cv-portrait" ref={portraitRef} loading="eager" decoding="async" />
     </header>
     <section><h2>Research interests</h2><p>{content.profile.statement}</p><ul>{content.focusAreas.map(area => <li key={area.index}>{area.title}</li>)}</ul></section>

@@ -1,0 +1,170 @@
+.network-filters { margin-bottom: 1.25rem; }
+.network-filters button { font-size: .875rem; }
+.network-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 13fr) minmax(16rem, 7fr);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.network-grid button { border: 0; padding: 0; cursor: pointer; color: inherit; background: none; }
+.network-chart { min-width: 0; background: var(--card); }
+.network-stats, .network-key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  margin: 0;
+  padding: .75rem clamp(1rem, 2vw, 2rem);
+  line-height: 1.5;
+  font-size: .875rem;
+  min-height: 4rem;
+}
+.network-stats strong { font-weight: 600; font-variant-numeric: tabular-nums; }
+.network-stats button, .network-side-head .network-back {
+  min-height: 2.5rem;
+  font-size: .875rem;
+  white-space: nowrap;
+  color: var(--blue);
+  text-decoration: underline;
+  text-underline-offset: .25em;
+}
+.network-key { display: block; min-height: 4.5rem; color: var(--muted); }
+.network-key strong { color: var(--ink); }
+.network-note { margin: 1rem 0 0; font-size: .875rem; line-height: 1.6; color: var(--muted); }
+
+/* Keep the HTML controls in the coordinate space of the SVG edges. */
+.network-canvas {
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: min(100%, 50rem);
+  aspect-ratio: 700 / 526;
+  margin-inline: auto;
+}
+.network-canvas svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.network-canvas button {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--blue);
+  box-shadow: 0 0 0 2px var(--card);
+  touch-action: manipulation;
+}
+.network-canvas .network-owner {
+  top: 50%;
+  left: 50%;
+  width: clamp(2.75rem, 10%, 4.5rem);
+  color: var(--paper);
+  background: var(--ink);
+  font: 400 clamp(1.125rem, 4cqw, 1.875rem)/1 Georgia, serif;
+  letter-spacing: -.04em;
+  box-shadow: 0 0 0 4px var(--card), 0 0 0 5px var(--line);
+}
+.network-owner:hover { background: var(--blue); color: var(--on-accent); }
+.network-node { min-width: .75rem; }
+/* Enlarge the hit target independently of the circle's publication count. */
+.network-node::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: max(100%, clamp(1.5rem, 6.2cqw, 2.75rem));
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+.network-node.dim { opacity: .19; }
+.network-node.current, .network-node:focus-visible {
+  z-index: 2;
+  opacity: 1;
+  background: var(--copper);
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--copper);
+}
+.network-node span {
+  position: absolute;
+  top: calc(100% + .25rem);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: .15rem .3rem;
+  pointer-events: none;
+  background: var(--card);
+  color: var(--ink);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.network-node.current span {
+  top: calc(100% + .55rem);
+  padding: .35rem .6rem;
+  background: var(--ink);
+  color: var(--paper);
+}
+.network-node span.above { top: auto; bottom: calc(100% + .55rem); }
+.network-node span.left { left: 0; transform: none; }
+.network-node span.right { right: 0; left: auto; transform: none; }
+@container (max-width: 39rem) {
+  .network-node:not(.current):nth-of-type(n+5) span { display: none; }
+}
+@container (max-width: 31rem) {
+  .network-node:not(.current) span { display: none; }
+}
+@container (max-width: 27rem) {
+  /* The live legend under the diagram carries the selected name at this size. */
+  .network-node.current span { display: none; }
+}
+
+/* The chart sets the row height. Only the results below the header scroll. */
+.network-side {
+  contain: size;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  border-left: 1px solid var(--line);
+}
+.network-side-head {
+  padding: 1.25rem;
+  border-bottom: 1px solid var(--line);
+}
+.network-side-head input {
+  display: block;
+  width: 100%;
+  padding: .8rem .9rem;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 1rem;
+}
+.network-side-head input::placeholder { color: var(--muted); }
+.network-side-head h3 { margin: .35rem 0; font: 400 1.65rem/1.15 Georgia, serif; }
+.network-side-head p, .network-list p { color: var(--muted); font-size: .875rem; line-height: 1.5; margin: 0; }
+.network-list { overflow-y: auto; flex: 1; scrollbar-color: var(--line) transparent; }
+.network-list:focus-visible, .network-list :focus-visible { outline-offset: -3px; }
+.network-list button, .network-list a, .network-list p {
+  display: block;
+  padding: 1rem 1.25rem;
+  color: var(--ink);
+  font-size: 1rem;
+  line-height: 1.45;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+}
+.network-list button { display: flex; width: 100%; justify-content: space-between; gap: .75rem; }
+.network-list span { color: var(--blue); font-variant-numeric: tabular-nums; }
+.network-list a span { display: block; font-size: .875rem; margin-bottom: .3rem; }
+.network-list :is(button.current, button:hover, a:hover, a:focus-visible) {
+  background: var(--card);
+  box-shadow: inset 3px 0 var(--copper);
+}
+@media (max-width: 760px) {
+  .network-grid { grid-template-columns: 1fr; }
+  .network-side {
+    height: min(26rem, 64svh);
+    min-height: 17rem;
+    border-left: 0;
+    border-top: 1px solid var(--line);
+  }
+  .network-side-head { padding: 1rem; }
+  .network-node:not(.current) span { display: none; }
+}

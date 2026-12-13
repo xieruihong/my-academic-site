@@ -25,13 +25,17 @@ test("the four selected articles have distinct, source-grounded overview pages",
     const html = renderPaper(id);
     assert.ok(html.includes(titles[index]));
     assert.ok(html.includes("Research question") && html.includes("Approach") && html.includes("Scope"));
-    assert.ok(html.includes("not the publisher&#x27;s full abstract"));
+    assert.ok(html.includes("Research summary"));
     assert.ok(html.includes("doi.org/10."));
-    assert.ok(html.includes("Research in one view") && html.includes(`research-figure-${id}`));
+    const [pii, n] = [["S0141029626021486",1], ["S0167610525001898",19], ["S0141029626004426",3], ["S0167610526001248",1]][index];
+    assert.ok(html.includes(`research-figure-${id}`));
+    assert.ok(html.includes(`https://ars.els-cdn.com/content/image/1-s2.0-${pii}-gr${n}.jpg`));
+    assert.ok(html.includes(`https://www.sciencedirect.com/science/article/pii/${pii}#fig${n}`));
+    assert.ok(html.includes('aria-haspopup="dialog"'));
     assert.ok(!/Under review|CACAIE-D-26-01241/.test(html));
   }
   assert.ok(renderPaper(21).includes("S0141029626021486"), "review links to the owner's publisher record");
-  assert.ok(renderPaper(2).includes("Up to") && renderPaper(2).includes("99%"));
+  assert.ok(renderPaper(2).includes("best case") && renderPaper(2).includes("99%"));
   assert.ok(renderPaper(1).includes("25–40%") && renderPaper(1).includes("26.5%"));
   assert.ok(renderPaper(3).includes("Research overview unavailable"));
 });

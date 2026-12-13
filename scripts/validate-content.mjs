@@ -9,7 +9,10 @@ const required = (value, path) => {
 for (const field of ["name", "title", "affiliation", "email", "statement", "doctoralResearch", "currentResearch", "researchIntro", "updated"]) required(content.profile?.[field], `profile.${field}`);
 for (const field of ["before", "emphasis", "after"]) required(content.profile?.aboutLead?.[field], `profile.aboutLead.${field}`);
 for (const field of ["title", "description", "shareTitle", "shareDescription"]) required(content.metadata?.[field], `metadata.${field}`);
-if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.profile?.email ?? "")) errors.push("profile.email is invalid");
+for (const field of ["email", "emailSecondary"]) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(content.profile?.[field] ?? "")) errors.push(`profile.${field} is invalid`);
+}
+if (content.profile.email === content.profile.emailSecondary) errors.push("Contact addresses must be distinct");
 if (!content.metadata?.title?.includes(content.profile?.name)) errors.push("metadata.title must include the profile name");
 
 const ids = new Set();
@@ -32,7 +35,11 @@ for (const paper of content.publications ?? []) {
     if (paper.type !== "Journal article" || !paper.doi) errors.push(`${path}: featured work must be a published journal article with DOI`);
     if (!Number.isSafeInteger(paper.featuredOrder) || paper.featuredOrder < 1 || orders.has(paper.featuredOrder)) errors.push(`${path}: featuredOrder must be a unique positive integer`);
     orders.add(paper.featuredOrder);
-    for (const field of ["question", "approach", "scope"]) required(paper.story?.[field], `${path}.story.${field}`);
+    for (const field of ["headline", "question", "approach", "scope"]) required(paper.story?.[field], `${path}.story.${field}`);
+    const figure = paper.story?.figure;
+    required(figure?.caption, `${path}.story.figure.caption`);
+    if (!/^S\d{16}$/.test(figure?.pii) || !Number.isSafeInteger(figure?.number) || figure.number < 1) errors.push(`${path}: invalid publisher figure`);
+    if (paper.publisherUrl && !paper.publisherUrl.endsWith(figure?.pii)) errors.push(`${path}: wrong article identifier`);
   } else if (paper.story) {
     errors.push(`${path}: story is reserved for featured published work`);
   }
