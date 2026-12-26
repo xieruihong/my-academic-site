@@ -112,8 +112,8 @@ export default function Coastline() {
       <path d="M363 125q10 -3 17 6q3 -10 14 -13M399 99q7 -1 12 5q3 -8 10 -9M340 115q6 0 9 4q3 -6 10 -6"/>
     </g>
     </svg>
-    <a className="scene-target turbine-target" href="#current" aria-label="Explore floating wind turbine research">
-      <span>Floating wind turbines ↘</span>
+    <a className="scene-target turbine-target" href="#current" aria-label="Explore current research on wind-sensitive structures">
+      <span>Current research ↘</span>
     </a>
     <a className="scene-target bridge-target" href="#selected" aria-label="Explore bridge research">
       <span>Bridge research ↘</span>

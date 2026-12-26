@@ -478,7 +478,7 @@ export default function Home() {
       <section id="research" className="section research-section">
         <div id="current" className="current-research">
           <div><p className="eyebrow"><span className="status-dot" /> CURRENT RESEARCH</p>
-            <h2>From long-span bridges to <em>floating wind turbines</em></h2>
+            <h2>Vibration control for <em>wind-sensitive structures</em></h2>
           </div>
           <div><p>{PROFILE.currentResearch}</p>
             <a className="section-jump" href="./papers/2.html">How the hybrid tests work ↗</a>
@@ -499,7 +499,7 @@ export default function Home() {
         <details className="methods"><summary>Research pathway</summary>
           <ol aria-label="Research pathway">
             <li><strong>Wind loading</strong>Vortex-induced vibration, buffeting and flutter</li>
-            <li><strong>Structural response</strong>Long-span bridges and floating offshore wind turbines</li>
+            <li><strong>Structural response</strong>Long-span bridges, overhead transmission lines and floating offshore wind turbines</li>
             <li><strong>Control and testing</strong>Nonlinear energy sinks, inerters and real-time hybrid simulation</li>
           </ol>
         </details>

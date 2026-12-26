@@ -12,6 +12,7 @@ https://xieruihong.github.io/my-academic-site/
 - `year` 为卷期引文年份，`onlineYear` 用于标明更早的在线年份。详见 [Applied Mathematical Modelling 第 149 卷论文](https://www.sciencedirect.com/science/article/pii/S0307904X25003816) 与 [Engineering Structures 第 373 卷综述](https://www.sciencedirect.com/science/article/pii/S0141029626021486)。
 - 两版简历共用资料，入口为 `cv.html` 和 `short-cv.html`。增加内容后请在 Chrome 的 A4 打印预览中检查分页。所有附 DOI 的期刊论文会生成独立介绍页及分享图。
 - 合作者机构信息只录入带高校主页来源的记录，维护位置为 `src/collaborators.ts`。学术成果和作者关系仍来自资料文件。
+- 当前研究涵盖大跨度桥梁、架空输电线路、浮式海上风机等风敏结构。首屏和两版 CV 共用 `profile.statement`，更新时请同步核对 `profile.currentResearch`、博士后经历、研究方向和网页摘要。论文介绍遵循各篇论文的实际研究范围。
 
 ## 以往更新
 

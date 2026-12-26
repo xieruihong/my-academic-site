@@ -23,6 +23,7 @@ test("short and full CVs share the profile, with different publication and honou
   const short = renderToStaticMarkup(createElement(Cv, { short: true }));
   for (const html of [full, short]) {
     assert.ok(html.includes(data.profile.name));
+    assert.ok(html.includes(data.profile.statement));
     assert.ok(html.includes(`mailto:${data.profile.email}`));
     assert.ok(html.includes("Print / Save as PDF"));
     assert.ok(html.includes("Principal Investigator"));

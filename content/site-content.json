@@ -7,22 +7,22 @@
     "email": "ruihoxie@cityu.edu.hk",
     "emailSecondary": "ruihongxie33@gmail.com",
     "status": "OPEN TO RESEARCH COLLABORATION",
-    "statement": "I study how to control wind-induced vibrations and harvest energy from structural motion. My current work focuses on floating offshore wind turbines.",
+    "statement": "I study vibration control and energy harvesting in wind-sensitive structures, including long-span bridges, overhead transmission lines and floating offshore wind turbines.",
     "aboutLead": {
       "before": "I work at the intersection of ",
       "emphasis": "wind engineering and nonlinear dynamics",
       "after": "."
     },
     "doctoralResearch": "During my PhD at Tongji University and visiting research at the University of Toronto, I developed and tested nonlinear devices to control bridge vibrations.",
-    "currentResearch": "At City University of Hong Kong, I work with Prof. Qiusheng Li on the control of floating offshore wind turbines. My doctoral work on long-span bridges combined nonlinear energy sink inerters with real-time hybrid simulation.",
+    "currentResearch": "At City University of Hong Kong, I study how long-span bridges, overhead transmission lines and floating offshore wind turbines respond to wind. In my bridge research, I use real-time hybrid simulation to test nonlinear energy sink inerters.",
     "researchIntro": "I study how structures respond to wind and impact, then design and test devices to limit their motion or harvest energy.",
     "updated": "December 2026"
   },
   "metadata": {
     "title": "Ruihong Xie | Wind-sensitive Structures & Vibration Control",
-    "description": "Ruihong Xie's academic website: wind-sensitive structures, vibration control, energy harvesting, and postdoctoral research on floating offshore wind turbines at City University of Hong Kong (from December 2026).",
+    "description": "Ruihong Xie studies vibration control and energy harvesting in long-span bridges, overhead transmission lines and floating offshore wind turbines.",
     "shareTitle": "Ruihong Xie — Wind-sensitive Structures & Vibration Control",
-    "shareDescription": "Vibration control and energy harvesting for wind-sensitive structures, including control of floating offshore wind turbines."
+    "shareDescription": "Research on wind-sensitive structures, including long-span bridges, overhead transmission lines and floating offshore wind turbines."
   },
   "links": {
     "scholar": "https://scholar.google.com/citations?user=34ISQHEAAAAJ&hl=en",
@@ -537,7 +537,7 @@
   ],
   "updates": [
     { "date": "12.03", "year": "2026", "text": "Our review of passive strategies for controlling wind-induced bridge vibrations is online in Engineering Structures.", "kind": "PUBLICATION", "href": "./papers/21.html" },
-    { "date": "12.01", "year": "2026", "text": "Joined City University of Hong Kong as a postdoctoral researcher working with Prof. Qiusheng Li on floating offshore wind turbines.", "kind": "RESEARCH", "href": "#experience" },
+    { "date": "12.01", "year": "2026", "text": "Joined City University of Hong Kong as a postdoctoral researcher working with Prof. Qiusheng Li on wind-sensitive structures.", "kind": "RESEARCH", "href": "#experience" },
     { "date": "08.20", "year": "2026", "text": "Graduated with a PhD in Civil Engineering from Tongji University, following visiting doctoral research at the University of Toronto.", "kind": "MILESTONE", "href": "#experience" },
     { "date": "04.29", "year": "2026", "text": "Research on improving the buffeting and flutter performance of long-span bridges using nonlinear energy sink inerters published in JWEIA.", "kind": "PUBLICATION", "href": "#paper-1" },
     { "date": "03.01", "year": "2026", "text": "Research on real-time hybrid testing of bridge vortex-induced vibration control published in Engineering Structures.", "kind": "PUBLICATION", "href": "#paper-2" },
@@ -549,7 +549,7 @@
       "index": "01",
       "title": "Wind-induced Vibration Control",
       "en": "Wind-induced Vibration Control",
-      "text": "Developing interpretable, design-oriented control strategies for wind-sensitive structures, building on bridge vibration mitigation and extending towards floating offshore wind turbine control."
+      "text": "Developing practical methods to reduce wind-induced vibrations in bridges, transmission lines and wind turbines."
     },
     {
       "index": "02",
@@ -575,7 +575,7 @@
       "period": "From Dec 2026",
       "institution": "City University of Hong Kong",
       "degree": "Postdoctoral Researcher",
-      "detail": "Control of floating offshore wind turbines; collaborating supervisor: Prof. Qiusheng Li"
+      "detail": "Vibration control in bridges, overhead transmission lines and floating offshore wind turbines · Collaborating supervisor Prof. Qiusheng Li"
     },
     {
       "period": "Feb 2025 — Aug 2026",

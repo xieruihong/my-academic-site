@@ -37,6 +37,14 @@ test("homepage keeps section order and shares the updated profile with the CV", 
   assert.equal((selectedSection.match(/role="tabpanel"/g)||[]).length,4);
   assert.equal((selectedSection.match(/aria-selected="true"/g)||[]).length,1);
   const cv = renderCv();
+  for (const [section, text] of [
+    ["intro", html.match(/<p class="hero-statement">([^<]*)<\/p>/)?.[1]],
+    ["current research", html.slice(html.indexOf('id="current"'), html.indexOf('class="agenda-head"'))],
+  ]) {
+    for (const subject of ["bridges", "transmission lines", "floating offshore wind turbines"]) {
+      assert.ok(text?.includes(subject), `${section} includes ${subject}`);
+    }
+  }
   assert.ok(cv.indexOf("A state-of-the-art review on wind-induced vibration mitigation") < cv.indexOf("Enhancement of wind resistance in long-span bridges"), "published review leads the CV journal list");
   for (const [name, page] of [["homepage", html], ["CV", renderCv()]]) {
     assert.ok(page.includes("Postdoctoral Researcher") && page.includes("From Dec 2026"), `${name} shows the role and start date`);

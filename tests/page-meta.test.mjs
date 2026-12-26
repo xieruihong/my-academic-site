@@ -7,6 +7,14 @@ const site = JSON.parse(await readFile(new URL("../content/site-content.json", i
 const person = researcher(site);
 const paper = id => site.publications.find(item => item.id === id);
 
+test("search and social summaries reflect the current scope of wind engineering research", () => {
+  for (const text of [site.metadata.description, site.metadata.shareDescription]) {
+    for (const subject of ["bridges", "transmission lines", "floating offshore wind turbines"]) {
+      assert.ok(text.includes(subject), `Profile summary includes ${subject}`);
+    }
+  }
+});
+
 test("article metadata preserves author order, issue years, online years, and article identifiers", () => {
   const { citation, schema } = articleMetadata(paper(21), person);
   assert.deepEqual(citation.filter(([key]) => key === "citation_author").map(([, name]) => name),
