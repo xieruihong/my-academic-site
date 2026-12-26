@@ -31,7 +31,8 @@ html { scroll-padding-top: 74px; }
 .portal .secondary-link {background:color-mix(in srgb,var(--paper) 70%, transparent);}
 .portal .primary-link span,.portal .secondary-link span {font-size:1.12em;}
 .portal a:hover span[aria-hidden=true] {transform:translate(1px,-1px);}
-.landscape {position:absolute;z-index:0;width:min(59%,76rem);bottom:0;right:0;aspect-ratio:960/575;}
+/* Keep the artwork behind the copy while its links can sit above the copy's transparent edge. */
+.landscape {position:absolute;width:min(59%,76rem);bottom:0;right:0;aspect-ratio:960/575;}
 .landscape .coast {display:block;position:static;width:100%;max-width:none;margin:0;height:auto;mask-image:linear-gradient(90deg,transparent 1%,#000 24%);}
 .coast .setting-sun {transition:opacity .9s,transform .9s;}
 :root[data-theme="dark"] .setting-sun {transform:translateY(18px);opacity:.88;}
