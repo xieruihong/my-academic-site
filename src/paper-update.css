@@ -1,0 +1,68 @@
+/* Article pages share the colours and typefaces of the academic profile. */
+.paper-breadcrumb { padding-bottom: .7rem; column-gap: 1rem; row-gap: .25rem; }
+.paper-breadcrumb a, .paper-page-footer a { display: inline-flex; min-height: 44px; align-items: center; }
+.paper-jump { margin-inline-start: auto; color: var(--blue); font-weight: 600; }
+.paper-page-header { max-width: none; padding: clamp(2rem, 4vw, 3.5rem) 0 1.75rem; }
+.paper-page-header .eyebrow { font: 600 .815rem/1.55 var(--sans); text-transform: uppercase; letter-spacing: .09em; }
+.paper-page-header h1 {
+  max-width: 38ch; margin: 1rem 0 1.5rem;
+  font: 460 clamp(1.8rem, 3.65vw, 3.55rem)/1.12 var(--serif);
+  letter-spacing: -.032em; text-wrap: balance;
+}
+.paper-page-authors, .paper-page-venue { max-width: 85ch; line-height: 1.6; }
+.paper-page-venue { margin-top: .4rem; }
+.paper-byline {
+  display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.5rem;
+  color: var(--muted); font: 450 .9rem/1.6 var(--sans); margin-top: 1rem;
+}
+.paper-byline strong { color: var(--ink); font-weight: 600; }
+.paper-byline a, .paper-page-actions button:first-child {
+  display: inline-flex; min-height: 44px; align-items: center;
+  border-radius: .25rem; background: var(--blue); border: 1px solid var(--blue);
+  padding: .6rem 1.05rem; color: var(--on-accent); font-weight: 600;
+}
+.paper-byline a { margin-inline-start: auto; }
+.paper-byline a:hover, .paper-page-actions button:first-child:hover {
+  background: var(--blue-deep); color: var(--on-accent); border-color: var(--blue-deep);
+}
+.paper-findings {
+  padding-block: clamp(1.75rem, 4vw, 3.25rem); border-top: 1px solid var(--line);
+  display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: clamp(2rem, 4vw, 4rem);
+}
+.paper-page .paper-page-visual { padding: 0; }
+.paper-highlights h2, .paper-page-visual h2, .paper-page-summary h2, .paper-page-citation h2 {
+  margin: 0 0 1.2rem; font: 480 clamp(1.6rem, 2.35vw, 2rem)/1.2 var(--serif); letter-spacing: -.025em;
+}
+.paper-highlights ul { list-style: disc; padding-inline-start: 1.1rem; }
+.paper-highlights li { line-height: 1.68; margin-block: 1rem; padding-inline-start: .4rem; }
+.paper-highlights li::marker { color: var(--blue); }
+.paper-contribution { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: 1.3rem; }
+.paper-contribution h3 { font: 480 1.35rem/1.3 var(--serif); }
+.paper-contribution p { margin-block: .6rem; font-size: .96rem; line-height: 1.6; }
+.paper-contribution a { color: var(--blue); font-size: .845rem; text-decoration: underline; text-underline-offset: .25rem; }
+.paper-story-grid p { font: 415 clamp(1.1rem, 1.5vw, 1.3rem)/1.5 var(--serif); }
+.paper-page-summary { border-top: 1px solid var(--line); }
+.paper-page-summary, .paper-page-citation { max-width: none; padding-block: 2rem; }
+.paper-page-summary > p, .paper-page-citation > p { max-width: 84ch; overflow-wrap: anywhere; }
+.paper-page-actions > * { max-width: 100%; overflow-wrap: anywhere; }
+.paper-page .paper-copy-status { color: var(--blue); font-size: .9rem; }
+.paper-page .paper-copy-status:empty { min-height: 0; }
+.paper-page-footer { gap: .4rem 1.5rem; padding-top: 1rem; }
+@media (max-width: 800px) {
+  .paper-findings, .paper-story-grid { grid-template-columns: 1fr; gap: 1px; }
+  .paper-findings { row-gap: 1.25rem; }
+  .paper-byline { align-items: flex-start; flex-direction: column; }
+  .paper-byline a { margin: .75rem 0 0; }
+}
+@media (max-width: 480px) {
+  .paper-jump { margin-inline-start: 0; }
+  .paper-breadcrumb { column-gap: .65rem; }
+  .paper-page-actions > * { width: 100%; justify-content: center; }
+}
+@media print {
+  .paper-page { padding: 0; --blue: #00615f; }
+  .paper-page :is(.paper-jump, .paper-page-actions, .figure-enlarge, .paper-manual-copy, .paper-copy-status) { display: none; }
+  .paper-page-header h1 { font-size: 24pt; }
+  .paper-findings, .paper-page-header, .paper-page-citation, .paper-story-grid section { break-inside: avoid; }
+  .paper-page :is(.paper-page-header, .paper-page-citation, .paper-findings) { padding-block: 1.2rem; }
+}

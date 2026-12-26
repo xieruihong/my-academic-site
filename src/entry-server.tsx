@@ -7,8 +7,8 @@ export function render() {
   return renderToString(<Home />);
 }
 
-export function renderCv() {
-  return renderToString(<Cv />);
+export function renderCv(short = false) {
+  return renderToString(<Cv short={short} />);
 }
 
 export function renderPaper(id: number) {

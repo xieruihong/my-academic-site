@@ -30,7 +30,7 @@ export default function ResearchFigure({ paper, compact = false }: { paper: Publ
         <path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
       </svg></span>
     </button>}
-    <figcaption>{description} <a href={source} target="_blank" rel="noreferrer">ScienceDirect</a></figcaption>
+    <figcaption>{compact && paper.story.summary ? <><strong>Fig. {number}</strong> {paper.story.summary.caption}</> : description} <a href={source} target="_blank" rel="noreferrer">ScienceDirect</a></figcaption>
     <dialog className="figure-dialog" ref={dialog} aria-labelledby={captionId}
       onClose={() => { setOpened(false); setZoom(false); }}
       onClick={event => { if (event.currentTarget === event.target) dialog.current?.close(); }}>

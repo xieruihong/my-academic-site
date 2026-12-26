@@ -36,6 +36,11 @@ for (const paper of content.publications ?? []) {
     if (!Number.isSafeInteger(paper.featuredOrder) || paper.featuredOrder < 1 || orders.has(paper.featuredOrder)) errors.push(`${path}: featuredOrder must be a unique positive integer`);
     orders.add(paper.featuredOrder);
     for (const field of ["headline", "question", "approach", "scope"]) required(paper.story?.[field], `${path}.story.${field}`);
+    if (paper.story?.summary) {
+      for (const field of ["name", "question", "finding", "stat", "note", "caption"]) {
+        required(paper.story.summary[field], `${path}.story.summary.${field}`);
+      }
+    }
     const figure = paper.story?.figure;
     required(figure?.caption, `${path}.story.figure.caption`);
     if (!/^S\d{16}$/.test(figure?.pii) || !Number.isSafeInteger(figure?.number) || figure.number < 1) errors.push(`${path}: invalid publisher figure`);

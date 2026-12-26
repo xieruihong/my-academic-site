@@ -1,7 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { buildNetwork } from "../src/collaborators.ts";
+import { buildNetwork, profiles, searchNetwork, sharedTopics } from "../src/collaborators.ts";
+import { emptyFilters, filterPublications, topics } from "../src/research.ts";
 
 const { profile, publications } = JSON.parse(readFileSync(new URL("../content/site-content.json", import.meta.url)));
 
@@ -43,4 +44,43 @@ test("requires an exact owner and keeps distinct names separate", () => {
   assert.deepEqual(buildNetwork(papers, "Rui").people.map(p => p.name), ["K. Xu", "Kun Xu"]);
   assert.deepEqual(buildNetwork(papers, "rui"), { people: [], workCount: 0 });
   assert.deepEqual(buildNetwork(papers, "Rui Xie").people[0].peers, new Map());
+});
+
+test("name search accepts reversed names and institution search uses only sourced profiles", () => {
+  const records = [
+    { id: 1, type: "Conference", authors: "Rui, Lin Zhao, Oya Mercan, L. Zhao" },
+    { id: 2, type: "Under review", authors: "Rui, Qiusheng Li" },
+  ];
+  const published = buildNetwork(records, "Rui");
+  const find = query => searchNetwork(published.people, query).matches.map(p => p.name);
+  assert.deepEqual(find("Zhao, Lin"), ["Lin Zhao"]);
+  assert.deepEqual(find("mercAN toronto"), ["Oya Mercan"]);
+  assert.deepEqual(find("Tongji University"), ["Lin Zhao"]);
+  assert.deepEqual(find("CityUHK"), []);
+  const manuscripts = buildNetwork(records, "Rui", "Under review");
+  const city = searchNetwork(manuscripts.people, "CityUHK");
+  assert.deepEqual(city.matches.map(p => p.name), ["Qiusheng Li"]);
+  assert.ok(city.matches[0].works.every(work => work.type === "Under review"));
+  assert.match(profiles.get("Qiusheng Li").url, /^https:\/\/scholars\.cityu\.edu\.hk\//);
+  assert.equal(searchNetwork(published.people, "   ").workCount, published.workCount);
+  assert.equal(searchNetwork(published.people, "unknown university").workCount, 0);
+});
+
+test("year, topic, publication type and name filters compose without double-counting works", () => {
+  const records = filterPublications(publications, { ...emptyFilters, year: "2026", topic: "nonlinear" });
+  const { people } = buildNetwork(records, profile.name, "Journal article");
+  assert.ok(people.length > 1);
+  assert.ok(people.every(person => person.works.every(work => work.year === 2026 && work.type === "Journal article")));
+  const { matches, workCount } = searchNetwork(people, "");
+  assert.ok(workCount < matches.reduce((n, person) => n + person.works.length, 0));
+  assert.equal(workCount, new Set(matches.flatMap(person => person.works.map(work => work.id))).size);
+  const index = topics.map(({ id, label }) => ({
+    label, ids: new Set(filterPublications(publications, { ...emptyFilters, topic: id }).map(p => p.id)),
+  }));
+  for (const person of matches) {
+    const shared = sharedTopics(person.works, index);
+    assert.equal(shared.find(topic => topic.label === "Nonlinear control").count, person.works.length);
+    assert.ok(shared.every((topic, i) => topic.count > 0 && (i === 0 || topic.count <= shared[i - 1].count)));
+  }
+  assert.deepEqual(sharedTopics([], index), []);
 });

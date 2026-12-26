@@ -17,13 +17,13 @@ test("homepage keeps section order and shares the updated profile with the CV", 
   const { render, renderCv } = await server.ssrLoadModule("/src/entry-server.tsx");
   const html = render();
   const sections = [...html.matchAll(/<section id="([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(sections, ["top", "about", "research", "selected", "publications", "collaborators", "experience", "news"]);
+  assert.deepEqual(sections, ["top", "about", "selected", "research", "publications", "funding", "collaborators", "experience", "news"]);
   const liveFeed = html.indexOf("Latest research &amp; citations");
   const selected = html.indexOf('<section id="selected"');
-  assert.ok(liveFeed >= 0 && liveFeed < selected);
-  assert.ok(html.indexOf("Research in focus.") > selected);
+  assert.ok(liveFeed > html.indexOf('<section id="news"'));
+  assert.ok(html.indexOf("Selected research") > selected);
   const selectedSection = html.slice(selected, html.indexOf("</section>", selected));
-  assert.ok(selectedSection.startsWith('<section id="selected" class="section selected-section"><div class="selected-panel">'));
+  assert.ok(selectedSection.includes('class="section selected-section" aria-label="Selected publications"'));
   assert.equal((selectedSection.match(/class="selected-panel"/g) || []).length, 1);
   assert.equal((selectedSection.match(/class="selected-paper"/g) || []).length, 4, "One inset panel contains all featured papers");
   assert.equal((html.match(/class="selected-paper"/g) || []).length, 4);
@@ -31,6 +31,11 @@ test("homepage keeps section order and shares the updated profile with the CV", 
   assert.ok(html.includes('href="#publications"'), "Full-library links remain valid");
   const library = html.slice(html.indexOf('<section id="publications"'));
   assert.ok(library.indexOf('id="paper-21"') < library.indexOf('id="paper-1"'), "published review leads the journal list");
+  assert.ok(html.includes('href="#current"') && html.includes('href="#funding"'));
+  assert.ok(html.includes('aria-label="Pause landscape animation"'));
+  assert.ok(html.includes('href="./short-cv.html"'));
+  assert.equal((selectedSection.match(/role="tabpanel"/g)||[]).length,4);
+  assert.equal((selectedSection.match(/aria-selected="true"/g)||[]).length,1);
   const cv = renderCv();
   assert.ok(cv.indexOf("A state-of-the-art review on wind-induced vibration mitigation") < cv.indexOf("Enhancement of wind resistance in long-span bridges"), "published review leads the CV journal list");
   for (const [name, page] of [["homepage", html], ["CV", renderCv()]]) {

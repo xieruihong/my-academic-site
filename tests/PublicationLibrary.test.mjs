@@ -68,18 +68,20 @@ function harness({ rejectClipboard = false } = {}) {
 
 test("selected work links to published papers; the initial library is compact without losing records", () => {
   const view = harness();
-  const selected = view.selected();
+  const selected = harness().selected();
   assert.equal((selected.match(/class="selected-paper"/g) || []).length, 4);
   const links = [...selected.matchAll(/href="\/my-academic-site\/papers\/(\d+)\.html"/g)].map(match => Number(match[1]));
   assert.deepEqual([...new Set(links)], [21, 6, 2, 1], "The published review leads the owner's three earlier choices");
   assert.equal((selected.match(/data-paper-figure=/g) || []).length, 4);
-  assert.ok(selected.includes('class="selected-chip">SELECTED</span>'));
+  assert.ok(selected.includes("Corresponding author") && selected.includes("First author"));
+  assert.ok(selected.includes("Which devices can control") && selected.includes("Full citation"));
+  assert.equal((selected.match(/role="tab"/g) ?? []).length,4);
   assert.ok(!selected.includes("Under review") && !selected.includes("design optimization of a long-span bridge"));
   assert.ok(selected.includes("Research overview") && selected.includes("26.5%"));
   view.render();
   assert.ok(view.button("Journal articles") && !view.button("Accepted"));
   assert.equal(view.all(node => node.type === "article").length, 32);
-  assert.equal(view.all(node => node.type === "article" && !node.props.hidden).length, 8);
+  assert.equal(view.all(node => node.type === "article" && !node.props.hidden).length, 4);
   assert.ok(view.html().includes('class="author-self">Ruihong Xie</strong>'));
   view.button("Show all results ↓").props.onClick();
   view.render();
@@ -121,7 +123,7 @@ test("citation, BibTeX and share actions use real data and omit private query pa
   assert.ok(view.downloads[0][0].includes("@article{Xie2027_21"));
   await view.button("Copy link").props.onClick();
   await new Promise(setImmediate);
-  assert.equal(view.copies[1], "http://127.0.0.1:4173/my-academic-site/#paper-21");
+  assert.equal(view.copies[1], "http://127.0.0.1:4173/my-academic-site/papers/21.html");
 });
 
 test("clipboard rejection exposes selectable text rather than a false success", async () => {

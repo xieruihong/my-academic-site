@@ -1,10 +1,16 @@
-// The skyline is a decorative illustration, separate from article figures.
+import { useEffect, useRef, useState } from "react";
+
+// The skyline is a site illustration. Rotor motion is decorative, not measured data.
 function Turbine({ x, y, scale, angle }: { x: number; y: number; scale: number; angle: number }) {
   return <g transform={`translate(${x} ${y}) scale(${scale})`}>
     <path fill="currentColor" d="M-4 1 -1.5 -142H1.5L4 1Z"/>
     <path fill="var(--sea-light)" d="M-4 1 -1.5 -142H0L-1 1Z"/>
     <path fill="var(--buoy)" d="M-7 1v-14H7V1Z"/>
-    {[0,120,240].map(a => <path key={a} transform={`rotate(${a+angle} 0 -142)`} fill="currentColor" d="M-1 -142Q-2 -149 -5 -157Q-5 -181 1 -244Q5 -206 2 -163L1 -142Z"/>)}
+    <g transform="translate(0 -142)">
+      <g className="rotor" style={{ animationDuration: (23 - scale*8 + x%5) + "s" }}>
+        {[0,120,240].map(a => <path key={a} transform={`rotate(${a+angle})`} fill="currentColor" d="M-1 0Q-2 -7 -5 -15Q-5 -39 1 -102Q5 -64 2 -21L1 0Z"/>)}
+      </g>
+    </g>
     <circle cy="-142" r="5" fill="currentColor" stroke="var(--sea-light)" strokeWidth="1.5"/>
     <path d="M-26 3H24M-9 7H14" stroke="currentColor" strokeWidth="2"/>
   </g>;
@@ -51,7 +57,17 @@ function Cable({ far }: { far: boolean }) {
 }
 
 export default function Coastline() {
-  return <svg className="coast" viewBox="0 0 960 575" aria-hidden="true" focusable="false">
+  const ref = useRef<HTMLDivElement>(null);
+  const [pause, setPause] = useState(false);
+  const [inView, setInView] = useState(true);
+  useEffect(() => {
+    if (!ref.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(entries => setInView(entries[0].isIntersecting));
+    observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+  return <div className="landscape" data-paused={pause || !inView} ref={ref}>
+    <svg className="coast" viewBox="0 0 960 575" aria-hidden="true" focusable="false">
     <defs>
       <linearGradient id="tide" x1="0" y1="0" x2=".14" y2="1">
         <stop stopColor="var(--sea-light)"/><stop offset="1" stopColor="var(--sea)"/>
@@ -62,15 +78,18 @@ export default function Coastline() {
         <path stroke="var(--steel)" strokeWidth="1" d="M65 32h21m10 0h24M127 5h57m20 9h33m-39 11h35"/>
       </pattern>
     </defs>
-    <circle cx="533" cy="215" r="78" fill="var(--sun)"/>
+    <circle className="setting-sun" cx="533" cy="215" r="78" fill="var(--sun)"/>
     <g stroke="var(--steel)" fill="none" opacity=".29">
       {[0,1,2,3,4,5,6].map(i => <path key={i} d={`M50 ${135+i*12}C330 ${80+i*15} 359 ${310+i*4} 568 ${198+i*5} S777 ${52+i*8} 990 ${100+i*10}`}/>)}
+    </g>
+    <g className="wind-trace" fill="none" stroke="var(--steel)" strokeWidth="1.3" strokeLinecap="round">
+      {[0,3,6].map(i => <path key={i} style={{animationDelay: (-i*1.7)+"s"}} d={`M50 ${135+i*12}C330 ${80+i*15} 359 ${310+i*4} 568 ${198+i*5} S777 ${52+i*8} 990 ${100+i*10}`}/>)}
     </g>
     <path fill="var(--ridge)" d="M0 381L116 325 167 337 200 329 278 354 325 329 349 331 390 308 404 312 440 301 462 310 497 298 589 331 648 313 673 320 728 290 749 293 789 267 805 270 847 239 869 244 920 211 960 219V470H0Z"/>
     <path fill="var(--sea)" opacity=".72" d="M0 396L195 352 241 366 271 364 331 386 407 377 475 341 510 350 542 340 602 364 638 351 670 355 746 322 781 332 818 309 846 311 884 288 960 253V450H0Z"/>
     <path fill="var(--steel)" opacity=".55" d="M0 432L249 414 310 403 377 408 433 390 486 397 564 365 606 376 649 368 726 383 802 351 842 356 893 323 960 302V461H0Z"/>
     <path fill="url(#tide)" d="M0 429H960V575H0Z"/>
-    <path fill="url(#waves)" opacity=".48" d="M0 429H960V575H0Z"/>
+    <path className="tide-lines" fill="url(#waves)" opacity=".48" d="M-48 429H1008V575H-48Z"/>
     <g color="var(--steel)">
       <Turbine x={153} y={438} scale={.72} angle={-42}/>
       <Turbine x={309} y={441} scale={.62} angle={-13}/>
@@ -92,5 +111,18 @@ export default function Coastline() {
     <g stroke="currentColor" fill="none" strokeWidth="2.4" strokeLinecap="round">
       <path d="M363 125q10 -3 17 6q3 -10 14 -13M399 99q7 -1 12 5q3 -8 10 -9M340 115q6 0 9 4q3 -6 10 -6"/>
     </g>
-  </svg>;
+    </svg>
+    <a className="scene-target turbine-target" href="#current" aria-label="Explore floating wind turbine research">
+      <span>Floating wind turbines ↘</span>
+    </a>
+    <a className="scene-target bridge-target" href="#selected" aria-label="Explore bridge research">
+      <span>Bridge research ↘</span>
+    </a>
+    <button type="button" className="motion-toggle" onClick={() => setPause(!pause)}
+      aria-label={pause ? "Play landscape animation" : "Pause landscape animation"}>
+      <svg aria-hidden="true" viewBox="0 0 20 20" width="17" height="17" fill="currentColor">
+        <path d={pause ? "M6 3 L17 10 L6 17Z" : "M5 4H8V16H5Z M12 4H15V16H12Z"}/>
+      </svg>
+    </button>
+  </div>;
 }

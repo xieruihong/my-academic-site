@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { emptyFilters, filterPublications, toBibTeX, topics } from "../src/research.ts";
+import { fullCitation, searchFragments, authorRole, emptyFilters, filterPublications, toBibTeX, topics } from "../src/research.ts";
 
 const papers = JSON.parse(readFileSync(new URL("../content/site-content.json", import.meta.url))).publications;
 
@@ -61,4 +61,33 @@ test("published review and new manuscript keep distinct statuses and citation me
   assert.equal(submitted.authors, "Ruihong Xie, Qiusheng Li, Changjiang Wang, Xiangyang Wu, Zilong Wang, Oya Mercan, Lin Zhao*");
   assert.ok(filterPublications(papers, { ...emptyFilters, type: "Under review", query: "synergistic" }).some(paper => paper.id === 32));
   assert.ok(toBibTeX(submitted).startsWith("@unpublished{Xie2026_32,"));
+});
+test("domain aliases, full DOI and study text are searchable", () => {
+  const search = query => filterPublications(papers, {...emptyFilters,query}).map(p=>p.id);
+  for(const [a,b] of [["RTHS","real-time hybrid simulation"],["NESI","nonlinear energy sink inerter"],["VIV","vortex-induced vibration"]]) {
+    assert.ok(search(a).length >= 2);
+    assert.deepEqual(search(a),search(b));
+  }
+  assert.ok(search("NESI").includes(6));
+  assert.ok(!search("NESI").includes(21));
+  assert.deepEqual(search("Xihoumen"),[6]);
+  assert.ok(search("backlash").includes(2));
+  assert.deepEqual(search("https://doi.org/10.1016/j.engstruct.2026.124234"), [21]);
+  assert.deepEqual(search("DOI: 10.1016/J.ENGSTRUCT.2026.124234"), [21]);
+  assert.ok(searchFragments("Nonlinear energy sink inerters","NESI")[0].hit);
+  assert.ok(searchFragments("Study (a+b)","(a+b)").some(part=>part.hit));
+});
+test("copy and export use issue metadata and avoid duplicated links",()=>{
+  for(const p of papers.filter(p=>p.doi)) {
+    assert.equal(fullCitation(p).split(p.doi).length,2);
+    if(p.type !== "Journal article") continue;
+    const bib=toBibTeX(p);
+    assert.ok(!bib.includes("note ="));
+    assert.ok(bib.includes("volume = {"+p.volume+"}"));
+    if(p.issue) assert.ok(bib.includes("number = {"+p.issue+"}"));
+    if(p.articleNumber) assert.ok(bib.includes("eid = {"+p.articleNumber+"}"));
+    if(p.pages) assert.ok(bib.includes("pages = {"+p.pages.replace("–","--")+"}"));
+  }
+  assert.equal(authorRole(papers.find(p=>p.id===21)),"Corresponding author");
+  assert.equal(authorRole(papers.find(p=>p.id===2)),"First author");
 });

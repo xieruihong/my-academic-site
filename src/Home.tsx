@@ -6,7 +6,7 @@ import Coastline from "./Coastline";
 import CollaborationMap from "./CollaborationMap";
 import VisitorStats from "./VisitorStats";
 import PublicationLibrary, { SelectedPublications } from "./PublicationLibrary";
-import { scrollToId, topics, type Publication } from "./research";
+import { topics, type Publication } from "./research";
 import { profilePhoto } from "./profilePhoto";
 
 type Education = {
@@ -150,7 +150,7 @@ function readOrcidWorks(data: { group?: Array<{ "work-summary"?: OrcidWorkSummar
 
 function LiveResearchFeed() {
   const [works, setWorks] = useState<LiveWork[]>(fallbackLiveWorks);
-  const [status, setStatus] = useState<"syncing" | "live" | "fallback" | "stale">("syncing");
+  const [status, setStatus] = useState<"idle" | "syncing" | "live" | "fallback" | "stale">("idle");
   const [syncedAt, setSyncedAt] = useState<string>("—");
   const [citationStatus, setCitationStatus] = useState("Citation data not checked yet.");
   const hasSynced = useRef(false);
@@ -172,6 +172,7 @@ function LiveResearchFeed() {
       if (!response.ok) throw new Error("ORCID feed unavailable");
 
       const latest = readOrcidWorks(await response.json());
+      if (mounted.current && latest.length) setWorks(latest);
       const enriched = await Promise.all(
         latest.map(async (work) => {
           if (!work.doi) return work;
@@ -223,12 +224,17 @@ function LiveResearchFeed() {
 
   useEffect(() => {
     mounted.current = true;
-    const initialSync = window.setTimeout(() => void sync(), 0);
-    const timer = window.setInterval(() => { if (!document.hidden) void sync(); }, 10 * 60 * 1000);
+    const feed = document.querySelector(".live-panel");
+    const observer = typeof IntersectionObserver !== "undefined" && feed ? new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) { void sync(); observer?.disconnect(); }
+    }, {rootMargin:"650px"}) : null;
+    if (observer && feed) observer.observe(feed);
+    else void sync();
+    const timer = window.setInterval(() => { if (!document.hidden && feed && feed.getBoundingClientRect().top < innerHeight && feed.getBoundingClientRect().bottom > 0) void sync(); }, 10 * 60 * 1000);
     return () => {
       mounted.current = false;
       pending.current?.abort();
-      window.clearTimeout(initialSync);
+      observer?.disconnect();
       window.clearInterval(timer);
     };
   }, [sync]);
@@ -237,7 +243,7 @@ function LiveResearchFeed() {
     <div className="live-panel">
       <div className="live-head">
         <div>
-          <p className="eyebrow">CONNECTED SCHOLARLY PROFILE</p>
+          <p className="eyebrow">ORCID · OPENALEX</p>
           <h3>Latest research & citations</h3>
         </div>
         <button className="sync-button" onClick={() => void sync()} disabled={status === "syncing"}>
@@ -259,7 +265,7 @@ function LiveResearchFeed() {
               </a>
               <span>
                 {work.publicationDate} · {work.venue}
-                {typeof work.citedBy === "number" ? ` · OpenAlex citations: ${work.citedBy}` : ""}
+                {typeof work.citedBy === "number" && work.citedBy > 0 ? ` · OpenAlex citations: ${work.citedBy}` : ""}
               </span>
             </div>
             <span className="north-east" aria-hidden="true">↗</span>
@@ -268,61 +274,62 @@ function LiveResearchFeed() {
       </div>
       <div className="live-foot">
         <span>Sources: ORCID + OpenAlex · <a href={LINKS.scholar} target="_blank" rel="noreferrer">Google Scholar</a></span>
-        <span role="status">{status === "fallback" ? "ORCID unavailable · Showing curated records" : status === "stale" ? `ORCID refresh unavailable · Last successful sync: ${syncedAt}` : hasSynced.current ? `ORCID checked: ${syncedAt}` : "Connecting to public research records…"}</span>
+        <span role="status">{status === "idle" ? "Showing curated records" : status === "fallback" ? "ORCID unavailable · Showing curated records" : status === "stale" ? `ORCID refresh unavailable · Last successful sync: ${syncedAt}` : hasSynced.current ? `ORCID checked: ${syncedAt}` : "Connecting to public research records…"}</span>
       </div>
-      <p className="feed-citation-status" role="status">{citationStatus} Citation counts may differ from Google Scholar.</p>
-      <p className="feed-note">Checks every 10 minutes while this page is open and visible. Publication status, news, and the full research library are maintained separately.</p>
+      <details className="feed-source"><summary>About these records</summary><p className="feed-citation-status" role="status">{citationStatus} Citation counts may differ from Google Scholar.</p>
+      <p className="feed-note">This list refreshes every 10 minutes while in view. Only positive citation counts are displayed. Online dates can differ from journal issue dates. News and the full library are curated separately.</p></details>
     </div>
   );
 }
 
+function ResearchIcon({ index }: { index: number }) {
+  const paths = [
+    <g key="bridge"><path d="M2 37H78 M18 10V46 M62 10V46 M2 27Q10 22 18 10Q40 50 62 10Q70 22 78 27 M26 22V37M34 29V37M46 29V37M54 22V37"/><path d="M5 7Q12 4 17 7T29 7M29 14Q34 11 42 14T55 14"/></g>,
+    <g key="control"><path d="M5 10V46M5 27H12L16 19L23 35L30 19L37 35L41 27H49M49 16H72V38H49Z M36 46H77 M55 41v4m11-4v4"/></g>,
+    <g key="harvest"><path d="M3 28H9C16 28 14 12 20 12S24 42 30 42S34 28 40 28H46M60 5L46 29H58L51 49L73 22H60L67 5Z"/></g>,
+    <g key="impact"><path d="M4 45H74M12 6L23 3L30 10L26 20L14 19L9 13ZM30 20L41 31M32 30L42 32L40 22M50 9H61V45H50ZM46 8H66M68 19L76 14M68 26H79M68 32L76 37"/></g>,
+  ];
+  return <svg aria-hidden="true" viewBox="0 0 80 52" width="80" height="52" stroke="currentColor" fill="none" strokeWidth="1.45" strokeLinejoin="round" strokeLinecap="round">{paths[index]}</svg>;
+}
+
+function Funding() {
+  return <section id="funding" className="section funding">
+    <div className="funding-title"><p className="eyebrow">GRANTS & PROJECTS</p><h2>Funded research</h2></div>
+    <div>{projects.map((project,i) => <article key={project.title}>
+      <div className="grant-meta"><span>{project.meta.split(" · ").at(-1)}</span><time>{project.period}</time></div>
+      <h3>{project.title}</h3>
+      <p>{project.meta.split(" · ").slice(0,-1).join(" · ")}</p>
+      {i===0 && <a href="./papers/21.html">Related review in Engineering Structures <span aria-hidden="true">↗</span></a>}
+    </article>)}</div>
+  </section>;
+}
+
 function AcademicPath() {
+  const awardItem = (award: typeof awards[number]) => <article key={`${award.year}-${award.title}`}>
+    <span>{award.date ?? award.year}</span><p>{award.title}</p>
+  </article>;
   return (
     <section id="experience" className="section path-section">
       <div className="section-heading split-heading">
-        <div>
-          <p className="eyebrow">ACADEMIC PATH</p>
-          <h2>Education & research experience</h2>
-        </div>
-        <p>From bridge engineering and impact dynamics to vibration control of wind-sensitive structures, including research on floating offshore wind turbines at City University of Hong Kong.</p>
+        <div><p className="eyebrow">ACADEMIC PATH</p><h2>Experience & honours</h2></div>
+        <a className="text-link" href="./cv.html">Full curriculum vitae ↗</a>
       </div>
       <div className="career-grid">
         <div className="education-list">
           {education.map((item: Education) => (
             <article key={`${item.period}-${item.institution}`}>
               <time>{item.period}</time>
-              <div>
-                <h3>{item.institution}</h3>
-                <p>{item.degree}</p>
-                <span>{item.detail}</span>
-              </div>
+              <div><h3>{item.institution}</h3><p>{item.degree}</p><span>{item.detail}</span></div>
             </article>
           ))}
         </div>
-        <div className="project-column">
-          <p className="eyebrow">FUNDED RESEARCH</p>
-          <div className="project-list">
-            {projects.map((project) => (
-              <article key={project.title}>
-                <span>{project.period}</span>
-                <h3>{project.title}</h3>
-                <p>{project.meta}</p>
-              </article>
-            ))}
-          </div>
+        <div id="awards" className="awards-block">
+          <p className="eyebrow">SELECTED HONOURS</p>
+          <div className="awards-grid">{awards.slice(0,4).map(awardItem)}</div>
+          <details className="more-honours"><summary>Earlier honours ({awards.length-4})</summary>
+            <div className="awards-grid">{awards.slice(4).map(awardItem)}</div>
+          </details>
         </div>
-      </div>
-      <div id="awards" className="awards-block">
-        <p className="eyebrow">SELECTED HONOURS</p>
-        <div className="awards-grid">
-          {awards.slice(0, 6).map((award) => (
-            <article key={`${award.year}-${award.title}`}>
-              <span>{award.date ?? award.year}</span>
-              <p>{award.title}</p>
-            </article>
-          ))}
-        </div>
-        <details className="more-honours"><summary>View earlier honours</summary><div className="awards-grid">{awards.slice(6).map(award => <article key={`${award.year}-${award.title}`}><span>{award.date ?? award.year}</span><p>{award.title}</p></article>)}</div></details>
       </div>
     </section>
   );
@@ -357,10 +364,10 @@ export default function Home() {
     let frame = 0;
     const updateSection = () => {
       frame = 0;
-      const ids = ["top", "about", "research", "selected", "publications", "collaborators", "experience", "news", "contact"];
+      const ids = ["top", "about", "selected", "research", "publications", "funding", "collaborators", "experience", "news", "contact"];
       let current = "top";
       for (const id of ids) { if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= 150) current = id; }
-      setActiveSection(current === "selected" ? "publications" : current);
+      setActiveSection(window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2 ? "contact" : current === "funding" ? "research" : current);
     };
     const onScroll = () => { if (!frame) frame = window.requestAnimationFrame(updateSection); };
     updateSection();
@@ -371,6 +378,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!menuOpen) return;
+    headerRef.current?.querySelector<HTMLElement>("nav a")?.focus({ preventScroll: true });
     const escape = (event: KeyboardEvent) => { if (event.key === "Escape") { setMenuOpen(false); menuButton.current?.focus(); } };
     const outside = (event: PointerEvent) => { if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false); };
     const focusOutside = (event: FocusEvent) => { if (!headerRef.current?.contains(event.target as Node)) setMenuOpen(false); };
@@ -400,14 +408,14 @@ export default function Home() {
   const closeMenu = () => setMenuOpen(false);
 
   return (
-    <main>
+    <main className="portal">
       <a href="#about" className="skip-link">Skip to content</a>
       <header className="site-header" ref={headerRef}>
         <a href="#top" className="wordmark" onClick={closeMenu} aria-label="Back to home">
           RX<span>·</span>
         </a>
         <nav id="main-navigation" className={menuOpen ? "open" : ""} aria-label="Main navigation">
-          {[["about", "About"], ["research", "Research"], ["publications", "Publications"], ["collaborators", "Collaborators"], ["experience", "Experience"], ["news", "News"], ["contact", "Contact"]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={closeMenu} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
+          {[["about", "About"], ["selected", "Selected work"], ["research", "Research"], ["publications", "Publications"], ["collaborators", "Collaborators"], ["experience", "Experience"], ["news", "News"], ["contact", "Contact"]].map(([id, label]) => <a key={id} href={`#${id}`} onClick={closeMenu} aria-current={activeSection === id ? "location" : undefined}>{label}</a>)}
         </nav>
         <div className="header-actions">
           <button
@@ -415,7 +423,9 @@ export default function Home() {
             onClick={toggleTheme}
             aria-label={theme === "light" ? "Switch to dark mode" : "Switch to light mode"}
           >
-            {theme === "light" ? "◐" : "◑"}
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+              {theme === "light" ? <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/> : <><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></>}
+            </svg>
           </button>
           <button
             className="menu-toggle"
@@ -439,98 +449,89 @@ export default function Home() {
           <p className="hero-affiliation">{PROFILE.affiliation}</p>
           <p className="hero-statement">{PROFILE.statement}</p>
           <div className="hero-actions">
-            <a href="#selected" className="primary-link">Selected publications</a>
+            <a href="#selected" className="primary-link">Selected publications <span aria-hidden="true">↓</span></a>
             <a href="./cv.html" className="secondary-link">View CV</a>
-            <a href={`mailto:${PROFILE.email}`} className="secondary-link">Contact</a>
+            <a href={`mailto:${PROFILE.email}`} className="secondary-link">Email me <span aria-hidden="true">↗</span></a>
           </div>
         </div>
         <Coastline />
       </section>
 
       <section id="about" className="section about-section">
-        <div className="about-label">
-          <p className="eyebrow">ABOUT</p>
-          <img {...profilePhoto} className="profile-portrait" loading="eager" decoding="async" />
-        </div>
+        <img {...profilePhoto} className="profile-portrait" loading="eager" decoding="async" />
         <div className="about-copy">
-          <p className="lead-copy">
-            {PROFILE.aboutLead.before}<span>{PROFILE.aboutLead.emphasis}</span>{PROFILE.aboutLead.after}
-          </p>
-          <div className="about-columns">
-            <p>{PROFILE.doctoralResearch}</p>
-            <p>{PROFILE.currentResearch}</p>
-          </div>
+          <p className="eyebrow">ABOUT</p>
+          <p className="lead-copy">{PROFILE.aboutLead.before}<span>{PROFILE.aboutLead.emphasis}</span>{PROFILE.aboutLead.after}</p>
+          <p className="about-note">{PROFILE.doctoralResearch}</p>
+          <p className="pi-intro">I lead an <a href="#funding">NSFC project on vibration control and energy harvesting</a> (2025–2027).</p>
           <div className="profile-links">
-            <a href={LINKS.scholar} target="_blank" rel="noreferrer">Google Scholar</a>
-            <a href={LINKS.orcid} target="_blank" rel="noreferrer">ORCID</a>
-            <a href={LINKS.researchGate} target="_blank" rel="noreferrer">ResearchGate</a>
-            <a href="https://github.com/xieruihong" target="_blank" rel="noreferrer">GitHub</a>
+            <a href={LINKS.scholar} target="_blank" rel="noreferrer">Google Scholar ↗</a>
+            <a href={LINKS.orcid} target="_blank" rel="noreferrer">ORCID ↗</a>
+            <a href={LINKS.researchGate} target="_blank" rel="noreferrer">ResearchGate ↗</a>
+            <a href="https://github.com/xieruihong" target="_blank" rel="noreferrer">GitHub ↗</a>
           </div>
         </div>
-      </section>
-
-      <section id="research" className="section research-section">
-        <div className="section-heading split-heading">
-          <div>
-            <p className="eyebrow">RESEARCH AGENDA</p>
-            <h2>Research interests</h2>
-          </div>
-          <p>{PROFILE.researchIntro}</p>
-        </div>
-        <div className="focus-grid">
-          {focusAreas.map((area, index) => (
-            <article className="focus-card" key={area.index}>
-              <div className="focus-top">
-                <span>{area.index}</span>
-                <span className="focus-mark" aria-hidden="true" />
-              </div>
-              <h3>{area.title}</h3>
-              <p className="focus-text">{area.text}</p>
-              <button aria-label={`View publications about ${area.title}`} onClick={() => { setTopicRequest(current => ({ topic: topics[index].id, key: current.key + 1 })); window.history.replaceState(null, "", "#publications"); scrollToId("publications"); }}>
-                View related work
-              </button>
-            </article>
-          ))}
-        </div>
-        <figure className="research-path">
-          <figcaption><span className="eyebrow">RESEARCH PATHWAY</span><strong>From wind response to testable control strategies.</strong><small>Conceptual overview; not experimental data.</small></figcaption>
-          <ol aria-label="Research pathway">
-            <li><span>Excitation</span><strong>Wind-induced loading</strong><small>Vortex-induced vibration · buffeting · flutter</small></li>
-            <li><span>Structure</span><strong>Wind-sensitive response</strong><small>Long-span bridges · floating offshore wind turbines</small></li>
-            <li><span>Control & validation</span><strong>Nonlinear devices and testing</strong><small>Energy sink inerters · real-time hybrid simulation</small></li>
-          </ol>
-        </figure>
-        <LiveResearchFeed />
       </section>
 
       <SelectedPublications />
+
+      <section id="research" className="section research-section">
+        <div id="current" className="current-research">
+          <div><p className="eyebrow"><span className="status-dot" /> CURRENT RESEARCH</p>
+            <h2>From long-span bridges to <em>floating wind turbines</em></h2>
+          </div>
+          <div><p>{PROFILE.currentResearch}</p>
+            <a className="section-jump" href="./papers/2.html">How the hybrid tests work ↗</a>
+          </div>
+        </div>
+        <div className="agenda-head"><h3>Research interests</h3><p>{PROFILE.researchIntro}</p></div>
+        <div className="research-topics">
+          {focusAreas.map((area,index) => (
+            <article className="topic" key={area.index}>
+              <ResearchIcon index={index}/>
+              <div><h4>{area.title}</h4><p>{area.text}</p></div>
+              <button aria-label={`View publications about ${area.title}`} onClick={() => {
+                setTopicRequest(current => ({ topic: topics[index].id, key: current.key + 1 }));
+              }}>View related work <span aria-hidden="true">↘</span></button>
+            </article>
+          ))}
+        </div>
+        <details className="methods"><summary>Research pathway</summary>
+          <ol aria-label="Research pathway">
+            <li><strong>Wind loading</strong>Vortex-induced vibration, buffeting and flutter</li>
+            <li><strong>Structural response</strong>Long-span bridges and floating offshore wind turbines</li>
+            <li><strong>Control and testing</strong>Nonlinear energy sinks, inerters and real-time hybrid simulation</li>
+          </ol>
+        </details>
+      </section>
       <PublicationLibrary request={topicRequest} />
+      <Funding />
       <CollaborationMap papers={publications} owner={PROFILE.name} />
       <AcademicPath />
 
       <section id="news" className="section updates-section">
         <div className="section-heading split-heading">
-          <div>
-            <p className="eyebrow">NEWS & MILESTONES</p>
-            <h2>Research updates</h2>
-          </div>
+          <div><p className="eyebrow">NEWS & MILESTONES</p><h2>Research updates</h2></div>
           <span className="issue-number">PROFILE UPDATED · {PROFILE.updated.toUpperCase()}</span>
         </div>
-        <div className="updates-list">
-          {updates.map((update) => (
-            <article key={`${update.year}-${update.date}-${update.kind}`}>
-              <time><strong>{update.date}</strong><span>{update.year}</span></time>
-              <span className="update-kind">{update.kind}</span>
-              <p>{update.href ? <a href={update.href}>{update.text}</a> : update.text}</p>
-            </article>
-          ))}
+        <div className="news-columns">
+          <div className="updates-list">
+            {updates.map((update) => (
+              <article key={`${update.year}-${update.date}-${update.kind}`}>
+                <time dateTime={`${update.year}-${update.date.replace(".","-")}`}><strong>{update.date}</strong><span>{update.year}</span></time>
+                <div><span className="update-kind">{update.kind}</span>
+                <p>{update.href ? <a href={update.href}>{update.text} <span aria-hidden="true">↗</span></a> : update.text}</p></div>
+              </article>
+            ))}
+          </div>
+          <LiveResearchFeed />
         </div>
       </section>
 
       <footer id="contact" className="site-footer">
         <div className="footer-top">
           <p className="eyebrow">RESEARCH COLLABORATION</p>
-          <h2>Let's tackle the challenges of <em>wind & vibration.</em></h2>
+          <h2>Interested in working together on <em>wind and vibration?</em></h2>
           <button className="email-button" onClick={() => void copyEmail()}>
             {emailCopied ? "Email copied" : "Copy primary email"}
           </button>
@@ -542,14 +543,14 @@ export default function Home() {
         </div>
         <div className="footer-bottom">
           <div><strong>{PROFILE.name}</strong><span>STRUCTURES · WIND · VIBRATION</span></div>
-          <p>© 2026 · ACADEMIC PROFILE</p>
+          <p><a href="./short-cv.html">Short CV</a>　·　<a href="./cv.html">Full CV</a></p>
           <div className="social-links">
             <a href={LINKS.scholar} target="_blank" rel="noreferrer">SCHOLAR</a>
             <a href={LINKS.orcid} target="_blank" rel="noreferrer">ORCID</a>
             <a href="#top">Back to top</a>
           </div>
         </div>
-        <VisitorStats />
+        <details className="site-counts"><summary>Page views & privacy</summary><VisitorStats /></details>
       </footer>
     </main>
   );
