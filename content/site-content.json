@@ -76,7 +76,11 @@
           "finding": "Dampers and tuned systems are widely used on bridges. Inerters and nonlinear energy sinks still need more full-scale testing.",
           "stat": "4",
           "note": "passive control mechanisms",
-          "caption": "Bridge vibrations and four types of passive control."
+          "caption": "Bridge vibrations and four types of passive control.",
+          "mobile": {
+            "caption": "Four passive control mechanisms",
+            "onlineMonth": "Dec"
+          }
         },
         "question": "Which passive devices suit each type of wind-induced bridge motion?",
         "approach": "The review groups devices by how they dissipate energy, tune resonance, amplify inertia or transfer energy through nonlinear motion.",
@@ -136,7 +140,11 @@
           "finding": "In a model of a 1,650 m span, two optimized nonlinear energy sink inerters reduced vertical RMS buffeting by about 25–40% and torsional response by 10–20%.",
           "stat": "+26.5%",
           "note": "critical flutter wind speed in the model",
-          "caption": "A suspension bridge model with an inerter and an energy sink."
+          "caption": "A suspension bridge model with an inerter and an energy sink.",
+          "mobile": {
+            "finding": "In a model of a 1,650 m span, two optimized devices reduced vertical RMS buffeting by about 25–40% and raised the critical flutter wind speed by 26.5%.",
+            "caption": "Two devices on the bridge deck"
+          }
         },
         "question": "Can one control strategy reduce buffeting and raise the flutter threshold?",
         "approach": "The study couples wind loads and bridge motion in a time-domain model with two nonlinear energy sink inerters.",
@@ -173,7 +181,12 @@
           "finding": "In real-time hybrid tests, initial motion decayed faster without a loss of steady-state performance. The greatest reduction in vibration amplitude occurred within lock-in.",
           "stat": "99%",
           "note": "amplitude reduction in the best test case",
-          "caption": "Coupling a physical inerter to a numerical bridge model."
+          "caption": "Coupling a physical inerter to a numerical bridge model.",
+          "mobile": {
+            "question": "What happens when a real inerter has friction and backlash?",
+            "finding": "In real-time hybrid tests, initial motion decayed faster without a loss of steady-state performance. Within lock-in, the best case showed a 99% reduction in vibration amplitude.",
+            "caption": "Real-time hybrid test setup"
+          }
         },
         "question": "How do friction and gear backlash affect vibration control?",
         "approach": "The simulation coupled a physical rack-and-pinion inerter to a numerical model of the bridge and nonlinear energy sink in real time.",
@@ -258,7 +271,11 @@
           "finding": "Four vibration frequencies were identified on Xihoumen Bridge. The proposed absorber combines quasi-zero stiffness with an inerter to limit static deflection.",
           "stat": "0.1831–0.3265 Hz",
           "note": "observed frequency range",
-          "caption": "Xihoumen Bridge and its twin-box girder."
+          "caption": "Xihoumen Bridge and its twin-box girder.",
+          "mobile": {
+            "finding": "Xihoumen Bridge showed four vibration frequencies between 0.1831 and 0.3265 Hz. The proposed absorber combines quasi-zero stiffness with an inerter to limit static deflection.",
+            "caption": "Xihoumen Bridge and girder section"
+          }
         },
         "question": "How can an absorber fit inside a shallow deck when the bridge moves so slowly?",
         "approach": "The model combines quasi-zero stiffness with an inerter. An averaging method reveals which steady responses are stable.",

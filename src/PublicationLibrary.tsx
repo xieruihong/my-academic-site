@@ -14,13 +14,46 @@ export function AuthorNames({ authors }: { authors: string }) {
 
 const featured = selectedPapers(papers);
 
+function shortAuthors(authors: string) {
+  const names = authors.replaceAll("*", "").split(", ").map(author => {
+    const parts = author.split(" ");
+    const family = parts.pop();
+    return [...parts.map(part => part[0] + "."), family].join(" ");
+  });
+  return new Intl.ListFormat("en", { style: "short" }).format(names);
+}
+
+type StudyView = "overview" | "citation" | "figure";
+
 export function SelectedPublications() {
   const [active, setActive] = useState(0);
-  const [citation, setCitation] = useState(false);
+  const [phone, setPhone] = useState(false);
+  const [view, setView] = useState<StudyView>("overview");
+  const section = useRef<HTMLElement>(null);
   const choices = useRef<(HTMLButtonElement | null)[]>([]);
-  const select = (i: number) => { setActive(i); setCitation(false); };
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 620px)");
+    const sync = () => { setPhone(media.matches); setView("overview"); };
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+  const select = (i: number) => { setActive(i); setView("overview"); };
+  const show = (next: StudyView) => {
+    setView(next);
+    if (!phone) return;
+    // The phone reader replaces content above the control that was pressed.
+    window.requestAnimationFrame(() => {
+      const current = section.current?.querySelector<HTMLElement>('[role="tabpanel"]:not([hidden])');
+      current?.focus({ preventScroll: true });
+      section.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    });
+  };
   return (
-    <section id="selected" className="section selected-section" aria-label="Selected publications">
+    <section id="selected" className="section selected-section" aria-label="Selected publications" ref={section}
+      onKeyDown={event => {
+        if (phone && event.key === "Escape" && view !== "overview") show("overview");
+      }}>
       <div className="selected-panel">
         <div className="selection-head">
           <h2>Selected research</h2>
@@ -38,27 +71,39 @@ export function SelectedPublications() {
         </div>
         {featured.map((paper,i) => {
           const study = paper.story?.summary;
+          const mobile = phone ? study?.mobile : undefined;
+          const citation = i === active && view === "citation";
+          const expanded = i === active && view === "figure";
+          const online = [mobile?.onlineMonth, paper.onlineYear].filter(Boolean).join(" ");
+          const reference = <div className="study-citation" id={`cite-${paper.id}`} hidden={!citation}>
+            {phone ? <>
+              <h3><a href={paperPagePath(paper.id)}>{paper.title}</a></h3>
+              <p>{shortAuthors(paper.authors)}</p>
+              <p><em>{paper.journal}</em> {paper.volume} ({paper.year}), {paper.articleNumber}</p>
+            </> : <p>{fullCitation(paper).split(" https://doi.org/")[0]}</p>}
+            <a href={`https://doi.org/${paper.doi}`} rel="noreferrer" target="_blank">DOI {paper.doi} ↗</a>
+            <button onClick={() => downloadText(toBibTeX(paper), `Xie-${paper.year}-${paper.id}.bib`, "application/x-bibtex;charset=utf-8")}>BibTeX ↓</button>
+          </div>;
           return <article className="selected-paper" key={paper.id} role="tabpanel" tabIndex={0}
             id={`study-${paper.id}`} aria-labelledby={`study-tab-${paper.id}`} hidden={active !== i}>
-            <div className="selected-text">
-              <h3><a href={paperPagePath(paper.id)}>{study?.question ?? paper.story?.question}</a></h3>
+            <div className="selected-text" hidden={phone && (citation || expanded)}>
+              <h3><a href={paperPagePath(paper.id)}>{mobile?.question ?? study?.question ?? paper.story?.question}</a></h3>
               <div className="study-author">Ruihong Xie <span>·</span> {authorRole(paper)}</div>
-              <p className="selected-contribution">{study?.finding ?? paper.abstract}</p>
-              {study && <p className="finding-data"><strong>{study.stat}</strong> {study.note}</p>}
+              <p className="selected-contribution">{mobile?.finding ?? study?.finding ?? paper.abstract}</p>
+              {study && !mobile && <p className="finding-data"><strong>{study.stat}</strong> {study.note}</p>}
             </div>
-            <ResearchFigure paper={paper} compact />
+            {phone && reference}
+            <ResearchFigure paper={paper} compact inline={phone ? {
+              expanded, toggle: () => show(expanded ? "overview" : "figure"),
+            } : undefined} />
             <div className="study-links">
               <div className="study-source"><em>{paper.journal === "Journal of Wind Engineering and Industrial Aerodynamics" ? "JWEIA" : paper.journal}</em>
-                <span>{paper.onlineYear ? `Online ${paper.onlineYear} · ${paper.year} issue` : `${paper.year} · Vol. ${paper.volume}`}</span>
+                <span>{paper.onlineYear ? `Online ${online} · ${paper.year} issue` : `${paper.year} · Vol. ${paper.volume}`}</span>
               </div>
-              <button className="citation-toggle" aria-expanded={citation && active === i} aria-controls={`cite-${paper.id}`} onClick={() => setCitation(!citation)}>{citation && active === i ? "Hide citation" : "Full citation"}</button>
+              <button className="citation-toggle" aria-expanded={citation} aria-controls={`cite-${paper.id}`} onClick={() => show(citation ? "overview" : "citation")}>{citation ? (phone ? "Overview" : "Hide citation") : "Full citation"}</button>
               <a className="overview-link" href={paperPagePath(paper.id)}>Research overview <span aria-hidden="true">↗</span></a>
             </div>
-            <div className="study-citation" id={`cite-${paper.id}`} hidden={!citation || i !== active}>
-              <p>{fullCitation(paper).split(" https://doi.org/")[0]}</p>
-              <a href={`https://doi.org/${paper.doi}`} rel="noreferrer" target="_blank">DOI {paper.doi} ↗</a>
-              <button onClick={() => downloadText(toBibTeX(paper), `Xie-${paper.year}-${paper.id}.bib`, "application/x-bibtex;charset=utf-8")}>BibTeX ↓</button>
-            </div>
+            {!phone && reference}
           </article>;
         })}
       </div>

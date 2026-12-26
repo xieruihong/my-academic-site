@@ -22,7 +22,10 @@ export type Publication = {
   story?: {
     headline: string;
     contribution?: string;
-    summary?: { name: string; question: string; finding: string; stat: string; note: string; caption: string };
+    summary?: {
+      name: string; question: string; finding: string; stat: string; note: string; caption: string;
+      mobile?: { question?: string; finding?: string; caption: string; onlineMonth?: string };
+    };
     question: string;
     approach: string;
     scope: string;
