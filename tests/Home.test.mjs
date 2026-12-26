@@ -33,6 +33,10 @@ test("homepage keeps section order and shares the updated profile with the CV", 
   assert.ok(library.indexOf('id="paper-21"') < library.indexOf('id="paper-1"'), "published review leads the journal list");
   assert.ok(html.includes('href="#current"') && html.includes('href="#funding"'));
   assert.ok(html.includes('aria-label="Pause landscape animation"'));
+  const coast = html.slice(html.indexOf('<svg class="coast"'), html.indexOf('class="scene-target'));
+  assert.equal((coast.match(/class="pylon"/g) ?? []).length, 2, "Both towers render in the static landscape");
+  assert.equal((coast.match(/class="conductor"/g) ?? []).length, 14, "Two spans each have six conductors and a shield wire");
+  assert.ok(coast.includes('class="rotor"') && coast.includes('url(#cable-steel)'));
   assert.ok(html.includes('href="./short-cv.html"'));
   assert.equal((selectedSection.match(/role="tabpanel"/g)||[]).length,4);
   assert.equal((selectedSection.match(/aria-selected="true"/g)||[]).length,1);

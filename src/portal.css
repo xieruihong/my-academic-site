@@ -33,15 +33,20 @@ html { scroll-padding-top: 74px; }
 .portal a:hover span[aria-hidden=true] {transform:translate(1px,-1px);}
 .landscape {position:absolute;z-index:0;width:min(59%,76rem);bottom:0;right:0;aspect-ratio:960/575;}
 .landscape .coast {display:block;position:static;width:100%;max-width:none;margin:0;height:auto;mask-image:linear-gradient(90deg,transparent 1%,#000 24%);}
-.coast .setting-sun {transition:fill .9s,opacity .9s,transform .9s;}
-:root[data-theme="dark"] .setting-sun {fill:#f6c099;transform:translateY(18px);opacity:.88;}
+.coast .setting-sun {transition:opacity .9s,transform .9s;}
+:root[data-theme="dark"] .setting-sun {transform:translateY(18px);opacity:.88;}
+:root[data-theme="dark"] .sun-disc {fill:#f6c099;}
 .coast .rotor {transform-origin:0 0;animation:rotor-turn 16s linear infinite;}
-.wind-trace path {stroke-dasharray:48 164 10 120;animation:wind-pass 12s linear infinite;opacity:.54}
+.coast .wind-trace {stroke-dasharray:52 152 12 126;animation:wind-pass 13s linear infinite;opacity:.46;}
 .coast .tide-lines {animation:water-lines 9s ease-in-out infinite alternate;}
+.coast .sun-ripples {animation:water-lines 6s -3s ease-in-out infinite alternate-reverse;}
+.power-line {color:var(--bridge-far);opacity:.91;}
+.conductor {transform-origin:0 0;transform-box:view-box;animation:line-sway 5.6s ease-in-out infinite alternate;}
+@keyframes line-sway {from {transform:scaleY(.95)} to {transform:scaleY(1.055)}}
 @keyframes wind-pass {to {stroke-dashoffset:-342;}}
 @keyframes rotor-turn {to {transform:rotate(360deg);}}
 @keyframes water-lines {from {transform:translateX(-12px);opacity:.33} to {transform:translateX(15px);opacity:.72}}
-.landscape[data-paused=true] :is(.rotor,.wind-trace path,.tide-lines) {animation-play-state:paused;}
+.landscape[data-paused=true] .coast * {animation-play-state:paused;}
 .motion-toggle {position:absolute;right:4%;bottom:5%;border-radius:50%;border:1px solid color-mix(in srgb,var(--ink) 25%,transparent);color:var(--ink);width:44px;height:44px;background:color-mix(in srgb,var(--paper) 76%,transparent);display:grid;place-items:center;}
 .motion-toggle:hover {background:var(--paper);}
 .scene-target {position:absolute;display:grid;place-items:center;width:54px;height:54px;transform:translate(-50%,-50%);z-index:2;border-radius:50%;}
@@ -49,10 +54,10 @@ html { scroll-padding-top: 74px; }
 .scene-target:is(:hover,:focus-visible):before{transform:scale(1.22);}
 .scene-target span {position:absolute;bottom:100%;opacity:0;pointer-events:none;width:max-content;transition:opacity .2s;color:var(--paper);background:var(--ink);border-radius:4px;padding:.6rem .9rem;font-size:.8rem;font-weight:550;}
 .scene-target:is(:hover,:focus-visible) span{opacity:1;}
-.turbine-target {left:22.81%;top:53.0%;}
+.turbine-target {left:20.21%;top:53%;}
 .bridge-target {left:72.4%;top:56%;}
 @media (prefers-reduced-motion:reduce) {
-  .coast :is(.rotor,.wind-trace path,.tide-lines){animation:none!important}
+  .coast * {animation:none!important}
   .motion-toggle {display:none;}
 }
 .portal .about-section {display:grid;grid-template-columns:minmax(130px,14.5%) 1fr;align-items:center;gap:clamp(2.5rem,5vw,6rem);padding-block:clamp(2.7rem,4vw,4.5rem);border-bottom:1px solid var(--line);}
@@ -215,7 +220,7 @@ html { scroll-padding-top: 74px; }
  .portal .hero h1 {font-size:clamp(3.6rem,8.75vw,4.65rem);}
  .landscape {width:61%;right:-9%;}
  .landscape .coast {mask-image:linear-gradient(90deg,transparent 3%,#000 35%);}
- .motion-toggle {right:19%;}
+ .motion-toggle {right:33%;}
  .portal .about-section {grid-template-columns:8.5rem 1fr;gap:1.8rem;align-items:start;}
  .portal .selected-paper {grid-template-columns:1fr;grid-template-areas:"text" "graphic" "actions" "citation";gap:0;}
  .portal .research-figure-compact {width:100%;max-width:36rem;margin:0 auto 1.45rem;}
@@ -234,12 +239,12 @@ html { scroll-padding-top: 74px; }
  .portal .footer-bottom {grid-template-columns:1fr auto;gap:1.2rem;}
  .portal .social-links {grid-column:1/-1;justify-content:flex-start;}
 }
-@media (min-width:621px) and (max-width:780px) {
+@media (min-width:621px) and (max-width:839px) {
  .portal .hero-copy {width:61%;padding-block:2.8rem 3.1rem;}
+ .portal .hero-actions {max-width:85%;}
  .portal .hero-copy .primary-link {width:100%;}
  .portal .hero-copy .secondary-link {flex:1;}
  .landscape {width:59%;right:-10%;}
- .turbine-target {top:53%;left:22.8%;}
 }
 @media (max-width:620px) {
  .portal {--gutter:clamp(18px,5.2vw,28px);}
@@ -254,7 +259,7 @@ html { scroll-padding-top: 74px; }
  .portal .hero-statement {font-size:1.075rem;max-width:none;line-height:1.42;margin-block:1.15rem;}
  .portal .hero-actions {gap:.57rem;}
  .portal :is(.primary-link,.secondary-link) {min-height:44px;}
- .landscape {display:block;position:relative;right:auto;bottom:auto;width:100vw;margin:0 calc(-1 * var(--gutter));}
+ .landscape {display:block;position:relative;right:auto;bottom:auto;width:100vw;margin:.65rem calc(-1 * var(--gutter)) 0;}
  .landscape .coast {mask-image:none;}
  .motion-toggle {right:3%;bottom:4%;}
  .turbine-target span {left:-32px;}
